@@ -12,7 +12,7 @@
 				}
 			}
 
-			button { @extend button#{$prefix}.unstyled; }
+			button { @extend %lui_button_unstyled; }
 			button[disabled] { opacity: 0.5; cursor: default; }
 
 			// IE 9 fix
@@ -43,7 +43,7 @@
 
 			// Datepicker in dropdown
 			.dropdown-menu {
-				@extend ul#{$prefix}.unstyled;
+				@extend %lui_ul_unstyled;
 				position: absolute;
 				left: 0; top: 100%;
 				margin-top: -1px;

@@ -18,7 +18,6 @@
 			}
 
 			.modal-dialog {
-				@extend #{$prefix}.high.raised;
 				@extend #{$prefix}.rounded;
 				margin: map-gets($pluginVars, modal, topMargin) auto map-gets($pluginVars, modal, bottomMargin) auto;
 				background: map-gets($pluginVars, modal, background);

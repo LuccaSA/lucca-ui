@@ -51,8 +51,8 @@
 
 			// resets
 			@extend #{$prefix}.clear;
-			ul { @extend ul#{$prefix}.unstyled; }
-			a { @extend a#{$prefix}.unstyled; }
+			ul { @extend %lui_ul_unstyled; }
+			a { @extend %lui_a_unstyled; }
 		}
 
 
