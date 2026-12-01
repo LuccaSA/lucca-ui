@@ -5,8 +5,5 @@ node_js:
 addons:
   chrome: stable
 
-before_script:
-
 script:
-  - grunt dist
-  - grunt travis-karma
+  - npm test

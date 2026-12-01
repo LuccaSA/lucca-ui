@@ -35,16 +35,7 @@
   },
   "devDependencies": {
     "angular-mocks": "1.6.x",
-    "grunt": "^1.0.1",
-    "grunt-contrib-connect": "^5.0.1",
-    "grunt-karma": "^4.0.2",
-    "grunt-angular-templates": "^1.0.3",
-    "grunt-cli": "^1.2.0",
-    "grunt-contrib-clean": "^2.0.1",
-    "grunt-contrib-concat": "^2.1.0",
-    "grunt-contrib-copy": "^1.0.0",
-    "grunt-contrib-uglify": "^5.2.2",
-    "grunt-sass": "^4.1.0",
+    "html-minifier-terser": "^7.2.0",
     "jasmine-core": "^4.6.1",
     "karma": "^6.4.4",
     "karma-chrome-launcher": "^3.2.0",
@@ -52,7 +43,8 @@
     "karma-jasmine": "^5.1.0",
     "karma-junit-reporter": "^2.0.1",
     "sass": "^1.108.2",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "uglify-js": "^3.19.3"
   },
   "peerDependencies": {
     "@cgross/angular-notify": "~2.5.0",
@@ -75,9 +67,9 @@
   "author": "Lucca",
   "license": "ISC",
   "scripts": {
-    "start": "grunt",
-    "test": "grunt test",
-    "build": "grunt dist"
+    "build": "tsc -p tsconfig.json && node scripts/bundle.mjs && uglifyjs dist/lucca-ui.js --compress --mangle --no-module --output dist/lucca-ui.min.js && sass --style=compressed --no-source-map --load-path=. --load-path=scss/themes/sample scss/lucca-ui.global.scss dist/lucca-ui.global.min.css",
+    "start": "npm run build && sass --style=expanded --no-source-map --load-path=. --load-path=scss/themes/sample demo/demo.scss demo/demo.min.css && node scripts/serve.mjs",
+    "test": "npm run build && node -e \"require('node:fs').rmSync('.tests', { recursive: true, force: true })\" && tsc -p tsconfig.spec.json && karma start --single-run"
   },
   "volta": {
     "node": "26.14.0"

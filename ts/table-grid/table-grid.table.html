@@ -9,8 +9,7 @@
 			<th ng-if="isSelectable" style="width: 3.5em" class="locked" role="columnheader" colspan="1" rowspan="1">
 				<div class="lui solo checkbox input">
 					<input ng-class="masterCheckBoxCssClass" type="checkbox" ng-model="allChecked.value" ng-change="onMasterCheckBoxChange()" ng-value="true"
-					/>
-					<label>&nbsp;</label>
+					/><label>&nbsp;</label>
 				</div>
 			</th>
 			<th role="columnheader" ng-repeat="header in ::colDefinitions track by $index" ng-style="{'max-width': header.width + 'em', 'min-width': header.width + 'em'}"
@@ -37,8 +36,7 @@
 		<tr role="row" ng-repeat="row in visibleRows" ng-style="row.styles" ng-click="internalRowClick($event, row);">
 			<td ng-if="isSelectable" style="width: 3.5em" class="locked" colspan="1" rowspan="1">
 				<div class="lui solo checkbox input">
-					<input type="checkbox" ng-change="onCheckBoxChange()" ng-model="row._luiTableGridRow.isChecked" />
-					<label>&nbsp;</label>
+					<input type="checkbox" ng-change="onCheckBoxChange()" ng-model="row._luiTableGridRow.isChecked" /><label>&nbsp;</label>
 				</div>
 			</td>
 			<td role="cell" ng-repeat="cell in ::colDefinitions track by $index" ng-style="{'max-width': cell.width + 'em', 'min-width': cell.width + 'em', 'white-space': cell.preserveLineBreaks ? 'pre-line' : 'normal'}"
