@@ -1,10 +1,5 @@
 module.exports = function(grunt) {
 
-	// I don't know if this is important
-	grunt.initConfig({
-		pkg: grunt.file.readJSON('package.json'),
-	});
-
 	// Loads the different modules used by this gruntfile
 	// release
 	grunt.loadNpmTasks('grunt-contrib-clean');
@@ -26,7 +21,10 @@ module.exports = function(grunt) {
 	});
 
 	// load the configs of all tasks defined under /config
-	var configs = require('load-grunt-configs')(grunt);
+	var configs = {};
+	require('fs').readdirSync('config').filter(function(file) { return /\.js$/.test(file); }).forEach(function(file) {
+		configs[file.replace(/\.js$/, '')] = require('./config/' + file)(grunt);
+	});
 	grunt.initConfig(configs);
 
 	// this task updates all distributions - launch it once before each release
