@@ -1,4 +1,4 @@
-module lui {
+namespace lui {
 	"use strict";
 	export interface IUploaderService {
 		postFromUrl(url: string, fileName: string): ng.IPromise<IFile>;
@@ -6,7 +6,7 @@ module lui {
 		postBlob(blob: Blob, fileName: string): ng.IPromise<IFile>;
 	}
 }
-module lui.upload {
+namespace lui.upload {
 	"use strict";
 	class UploaderService implements IUploaderService {
 		public static IID: string = "uploaderService";

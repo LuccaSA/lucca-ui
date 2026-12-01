@@ -1,4 +1,4 @@
-module lui.datepicker {
+namespace lui.datepicker {
 	"use strict";
 	export class CalendarDate {
 		public date: moment.Moment;

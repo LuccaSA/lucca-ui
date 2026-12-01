@@ -43,7 +43,7 @@
     "karma-jasmine": "^5.1.0",
     "karma-junit-reporter": "^2.0.1",
     "sass": "^1.108.2",
-    "typescript": "^5.9.3",
+    "typescript": "^6.0.3",
     "uglify-js": "^3.19.3"
   },
   "peerDependencies": {

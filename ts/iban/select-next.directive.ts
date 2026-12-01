@@ -1,4 +1,4 @@
-module lui.iban {
+namespace lui.iban {
 	"use strict";
 
 	export class LuidSelectNext implements ng.IDirective {

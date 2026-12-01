@@ -1,4 +1,4 @@
-module lui {
+namespace lui {
 	"use strict";
 	export interface IConfig {
 		parentTagIdClass?: string;
@@ -15,7 +15,7 @@ module lui {
 		setConfig(config: IConfig): void;
 	}
 }
-module lui.config {
+namespace lui.config {
 	"use strict";
 
 	class LuipConfig implements IConfigProvider {

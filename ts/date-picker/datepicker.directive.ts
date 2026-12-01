@@ -1,4 +1,4 @@
-module lui.datepicker {
+namespace lui.datepicker {
 	"use strict";
 	class LuidDatePicker implements angular.IDirective {
 		public static IID: string = "luidDatePicker";

@@ -1,4 +1,4 @@
-module lui.scroll {
+namespace lui.scroll {
 	"use strict";
 	/**
 	 * Directive used to call a custom function when the user scroll to the bottom of an element.

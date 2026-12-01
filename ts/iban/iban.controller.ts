@@ -1,4 +1,4 @@
-module lui.iban {
+namespace lui.iban {
 	"use strict";
 
 	export interface IbanChecker {

@@ -1,4 +1,4 @@
-module lui.imagepicker {
+namespace lui.imagepicker {
 	"use strict";
 	class LuidImagePicker implements angular.IDirective {
 		public static IID: string = "luidImagePicker";

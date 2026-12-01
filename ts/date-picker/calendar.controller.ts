@@ -1,4 +1,4 @@
-module lui.datepicker {
+namespace lui.datepicker {
 	"use strict";
 	export abstract class CalendarController {
 		protected calendarCnt: number;

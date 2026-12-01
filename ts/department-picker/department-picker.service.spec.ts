@@ -1,4 +1,4 @@
-module lui.departmentpicker.Test {
+namespace lui.departmentpicker.Test {
 	"use strict";
 
 	describe("luidDepartmentPicker", () => {

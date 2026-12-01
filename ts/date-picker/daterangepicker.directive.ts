@@ -1,4 +1,4 @@
-module lui.datepicker {
+namespace lui.datepicker {
 	"use strict";
 
 	// to auto focus the first date input

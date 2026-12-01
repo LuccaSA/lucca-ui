@@ -1,4 +1,4 @@
-module lui.userpicker.Test {
+namespace lui.userpicker.Test {
 	"use strict";
 
 	describe("luidUserPicker", () => {

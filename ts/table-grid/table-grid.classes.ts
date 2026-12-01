@@ -1,5 +1,5 @@
 
-module lui.tablegrid {
+namespace lui.tablegrid {
 	"use strict";
 
 	export interface ITree {

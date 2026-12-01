@@ -1,4 +1,4 @@
-module lui.progressbar {
+namespace lui.progressbar {
 
 	//==========================================
 // ---- inspired by https://github.com/chieffancypants/angular-loading-bar/blob/master/src/loading-bar.js

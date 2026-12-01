@@ -1,4 +1,4 @@
-module lui.imagepicker {
+namespace lui.imagepicker {
 	"use strict";
 	angular.module("lui.crop").config(["$translateProvider", function ($translateProvider) {
 		$translateProvider.translations("en", {

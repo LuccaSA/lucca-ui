@@ -1,4 +1,4 @@
-module lui.userpicker {
+namespace lui.userpicker {
 	"use strict";
 	class LuidUserPicker implements angular.IDirective {
 		public static IID: string = "luidUserPicker";

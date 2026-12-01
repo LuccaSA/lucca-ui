@@ -1,4 +1,4 @@
-module lui {
+namespace lui {
 	"use strict";
 	export interface IFile {
 		id?: string;
@@ -6,7 +6,7 @@ module lui {
 		href: string;
 	}
 }
-module lui.imagepicker {
+namespace lui.imagepicker {
 	"use strict";
 	type ImageFormat = "image/jpeg" | "image/png";
 	const imageFormats = {

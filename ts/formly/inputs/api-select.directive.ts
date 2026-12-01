@@ -1,4 +1,4 @@
-module lui.apiselect {
+namespace lui.apiselect {
 	"use strict";
 	let MAGIC_PAGING = 25;
 	class ApiSelect implements angular.IDirective {

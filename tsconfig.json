@@ -1,7 +1,11 @@
 {
 	"compilerOptions": {
 		"target": "ES5",
+		"ignoreDeprecations": "6.0",
+		"strict": false,
+		"alwaysStrict": false,
 		"lib": ["dom", "es2015"],
+		"rootDir": "ts",
 		"outFile": ".temp/lucca-ui-ts.js",
 		"declaration": true,
 		"types": ["angular", "angular-formly", "angular-translate", "angular-ui-bootstrap", "iban", "jquery", "underscore"]
