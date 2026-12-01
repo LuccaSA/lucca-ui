@@ -1,0 +1,13 @@
+{
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"outFile": null,
+		"declaration": false,
+		"rootDir": "ts",
+		"outDir": ".tests",
+		"types": ["angular", "angular-mocks", "angular-translate", "angular-ui-bootstrap", "jasmine", "jquery", "underscore"]
+	},
+	"files": ["dist/lucca-ui.d.ts", "ts/moment.global.d.ts"],
+	"include": ["ts/**/*.spec.ts"],
+	"exclude": []
+}

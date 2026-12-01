@@ -1,14 +1,12 @@
 {
 	"compilerOptions": {
 		"target": "ES5",
-		"module": "commonjs",
-		"removeComments": true,
-		"sourceMap": false,
-		"experimentalDecorators": true,
-		"emitDecoratorMetadata": true
+		"lib": ["dom", "es2015"],
+		"outFile": ".temp/lucca-ui-ts.js",
+		"declaration": true,
+		"types": ["angular", "angular-formly", "angular-translate", "angular-ui-bootstrap", "iban", "jquery", "underscore"]
 	},
-	"exclude":[
-		"node_modules",
-		"bower_components"
-	]
+	"files": ["ts/modules.ts"],
+	"include": ["ts/**/*.ts"],
+	"exclude": ["ts/**/*.spec.ts"]
 }

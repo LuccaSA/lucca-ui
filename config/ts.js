@@ -1,32 +1,11 @@
 'use strict';
 module.exports = function(grunt, options){
 	return {
-		options:{
-			sourceMap: false,
+		dist: {
+			project: "tsconfig.json",
 		},
-		dist:{
-			src: [
-				// "ts/**/*.ts",
-				"typings/index.d.ts",
-				"ts/modules.ts",
-				"ts/**/*.ts",
-				"!ts/**/*.spec.ts", 
-			],
-			dest: ".temp/lucca-ui-ts.js",
-			options: {
-				declaration: true,
-			},
+		test: {
+			project: "tsconfig.spec.json",
 		},
-		test:{
-			src: [
-				"typings/index.d.ts",
-				"dist/lucca-ui.d.ts",
-				"ts/**/*.spec.ts",
-			], 
-			outDir: ".tests",
-			options: {
-				fast: 'never'
-			}
-		}
 	};
 };

@@ -61,11 +61,11 @@ module lui.config {
 				let byId = document.getElementById(parentTagIdClass);
 				let byClass = document.getElementsByClassName(parentTagIdClass);
 				if (!!byTag && byTag.length) {
-					this.parentElt = angular.element(byTag[0]);
+					this.parentElt = angular.element(<HTMLElement>byTag[0]);
 				} else if (!!byId) {
 					this.parentElt = angular.element(byId);
 				} else if (!!byClass && byClass.length) {
-					this.parentElt = angular.element(byClass[0]);
+					this.parentElt = angular.element(<HTMLElement>byClass[0]);
 				} else if (!!$log) {
 					$log.warn("luisConfig - could not find a suitable element for tag/id/class: " + parentTagIdClass);
 				}

@@ -1,11 +1,9 @@
 /node_modules
 /bower_components
-/typings
 
 /.sass-cache
 /.temp
 /.tests
-/.tscache
 
 /coverage
 

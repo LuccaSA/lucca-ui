@@ -12,7 +12,6 @@ module.exports = function(grunt) {
 	grunt.loadNpmTasks('grunt-contrib-copy');
 	grunt.loadNpmTasks('grunt-contrib-uglify');
 	grunt.loadNpmTasks('grunt-sass');
-	grunt.loadNpmTasks('grunt-ts');
 	grunt.loadNpmTasks('grunt-angular-templates');
 
 	// debug
@@ -21,6 +20,10 @@ module.exports = function(grunt) {
 	grunt.loadNpmTasks('grunt-contrib-jshint');
 	grunt.loadNpmTasks('grunt-contrib-watch');
 	grunt.loadNpmTasks('grunt-karma');
+
+	grunt.registerMultiTask('ts', 'Compile TypeScript with tsc', function() {
+		require('child_process').execFileSync(process.execPath, [require.resolve('typescript/bin/tsc'), '-p', this.data.project], { stdio: 'inherit' });
+	});
 
 	// load the configs of all tasks defined under /config
 	var configs = require('load-grunt-configs')(grunt);
