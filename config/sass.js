@@ -3,9 +3,10 @@
 module.exports = function(grunt, options){
 	return {
 		options:{
-			outputStyle: 'compressed',
-			sourcemap: 'inline',
-			includePaths: [
+			implementation: require('sass'),
+			style: 'compressed',
+			loadPaths: [
+				'.',
 				'scss/themes/sample'
 			],
 		},
@@ -18,10 +19,7 @@ module.exports = function(grunt, options){
 		},
 		demo:{
 			options: {
-				includePaths: [
-					'scss/themes/sample'
-				],
-				outputStyle: "expanded",
+				style: "expanded",
 			},
 			files: [
 				{
