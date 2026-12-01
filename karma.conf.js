@@ -40,12 +40,12 @@ module.exports = function(config) {
 
 		plugins: [
 			'karma-jasmine',
-			'karma-phantomjs-launcher',
+			'karma-chrome-launcher',
 			'karma-junit-reporter',
 			'karma-coverage',
 		],
 
-		browsers: ['PhantomJS'],
+		browsers: ['ChromeHeadless'],
 		reporters: ['progress', 'coverage'],
 		junitReporter: {
 			outputFile: 'karma-results.xml',
