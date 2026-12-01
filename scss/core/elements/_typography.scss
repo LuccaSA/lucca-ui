@@ -108,7 +108,7 @@
 
 		dl#{$prefix}.definition-list,
 		#{$prefix}.typeset dl {
-			@extend #{$prefix}.clear;
+			@include lui_extend_prefixed(clear);
 			dt {
 				width: map-gets($vars, definitionList, termWidth);
 				font-weight: map-gets($vars, definitionList, termWeight);

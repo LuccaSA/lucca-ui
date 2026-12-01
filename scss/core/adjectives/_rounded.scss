@@ -2,7 +2,7 @@
 	@at-root #{$namespace} {
 		$vars: luiTheme(adjective, rounded);
 
-		#{$prefix}.rounded {
+		#{$prefix}.rounded, %lui_rounded {
 			border-radius: map-get($vars, radius);
 			background-clip: padding-box;
 		}

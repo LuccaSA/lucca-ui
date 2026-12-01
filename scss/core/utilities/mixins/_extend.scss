@@ -1,0 +1,7 @@
+@mixin lui_extend_prefixed($class) {
+	@if $prefix == "" {
+		@extend .#{$class};
+	} @else {
+		@extend %lui_#{$class};
+	}
+}

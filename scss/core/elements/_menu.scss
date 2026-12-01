@@ -50,7 +50,7 @@
 			&:last-child { margin-bottom: 0; }
 
 			// resets
-			@extend #{$prefix}.clear;
+			@include lui_extend_prefixed(clear);
 			ul { @extend %lui_ul_unstyled; }
 			a { @extend %lui_a_unstyled; }
 		}
@@ -139,7 +139,7 @@
 			// Resets
 			position: relative;
 			line-height: 1;
-			@extend #{$prefix}.clear;
+			@include lui_extend_prefixed(clear);
 		}
 
 		// Link items
