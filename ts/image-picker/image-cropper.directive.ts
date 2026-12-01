@@ -84,7 +84,7 @@ namespace lui.imagepicker {
 		public static IID: string = "luidImageCropperController";
 		public static $inject: Array<string> = ["$scope", "moment", "$uibModal", "luisConfig"];
 
-		constructor($scope: IImageCropperScope, moment: moment.MomentStatic, $uibModal: angular.ui.bootstrap.IModalService, luisConfig: IConfig) {
+		constructor($scope: IImageCropperScope, moment: typeof import("moment"), $uibModal: angular.ui.bootstrap.IModalService, luisConfig: IConfig) {
 			$scope.image = "";
 			$scope.cropped = "";
 
@@ -128,7 +128,7 @@ namespace lui.imagepicker {
 		public static IID: string = "luidImageCropperModalController";
 		public static $inject: Array<string> = ["$scope", "$uibModalInstance", "moment", "image", "imageFormat", "croppingRatio", "cancelLabel"];
 
-		constructor($scope: IImageCropperScope, $uibModalInstance: ng.ui.bootstrap.IModalServiceInstance, moment: moment.MomentStatic, image: string, imageFormat: ImageFormat, fileName: string, croppingRatio: number, cancelLabel: string) {
+		constructor($scope: IImageCropperScope, $uibModalInstance: ng.ui.bootstrap.IModalServiceInstance, moment: typeof import("moment"), image: string, imageFormat: ImageFormat, fileName: string, croppingRatio: number, cancelLabel: string) {
 			let doClose: boolean = false;
 			$scope.image = image;
 			$scope.imageFormat = imageFormat;

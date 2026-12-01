@@ -7,7 +7,7 @@
 		"outDir": ".tests",
 		"types": ["angular", "angular-mocks", "angular-translate", "angular-ui-bootstrap", "jasmine", "jquery", "underscore"]
 	},
-	"files": ["dist/lucca-ui.d.ts", "ts/moment.global.d.ts"],
+	"files": ["node_modules/moment/ts3.1-typings/moment.d.ts", "dist/lucca-ui.d.ts"],
 	"include": ["ts/**/*.spec.ts"],
 	"exclude": []
 }

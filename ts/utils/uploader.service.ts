@@ -16,10 +16,10 @@ namespace lui.upload {
 		private $http: angular.IHttpService;
 		private $q: angular.IQService;
 		private _: _.UnderscoreStatic;
-		private moment: moment.MomentStatic;
+		private moment: typeof import("moment");
 
 
-		constructor($http: angular.IHttpService, $q: angular.IQService, _: _.UnderscoreStatic, moment: moment.MomentStatic) {
+		constructor($http: angular.IHttpService, $q: angular.IQService, _: _.UnderscoreStatic, moment: typeof import("moment")) {
 			this.mainApiUrl = "/api/v3/files";
 			this.$http = $http;
 			this.$q = $q;
