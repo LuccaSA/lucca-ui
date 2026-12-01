@@ -22,7 +22,6 @@ module.exports = function(grunt) {
 	grunt.loadNpmTasks('grunt-contrib-watch');
 	grunt.loadNpmTasks('grunt-karma');
 	grunt.loadNpmTasks('grunt-protractor-runner');
-	grunt.loadNpmTasks('grunt-tslint');
 
 	// load the configs of all tasks defined under /config
 	var configs = require('load-grunt-configs')(grunt);

@@ -99,9 +99,7 @@ module lui.upload {
 		public data: T;
 	}
 	class ApiError {
-	/* tslint:disable */
 		public Message: string;
-	/* tslint:enable */
 	}
 
 	angular.module("lui").service(UploaderService.IID, UploaderService);

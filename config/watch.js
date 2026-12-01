@@ -26,7 +26,7 @@ module.exports = function(grunt, options){
 
 		ts: {
 			files: ["ts/**/*.ts", "!ts/**/*.spec.ts", "!ts/**/*.e2e.ts"],
-			tasks: ["dist", "ts:test", "karma:debug", "tslint"]
+			tasks: ["dist", "ts:test", "karma:debug"]
 		},
 		tsspec: {
 			files: ["ts/**/*.spec.ts"],

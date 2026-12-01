@@ -56,10 +56,8 @@ module lui.imagepicker {
 			let handleFileSelect = (evt) => {
 				let file = (evt.currentTarget as HTMLInputElement).files[0];
 				let reader = new FileReader();
-				/* tslint:disable */
 				// see https://github.com/Microsoft/TypeScript/issues/4163
 				reader.onload = (event: any) => {
-				/* tslint:enable */
 					scope.$apply(($scope) => {
 						scope.image = event.target.result;
 						scope.fileName = file.name;
