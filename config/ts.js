@@ -11,7 +11,6 @@ module.exports = function(grunt, options){
 				"ts/modules.ts",
 				"ts/**/*.ts",
 				"!ts/**/*.spec.ts", 
-				"!ts/**/*.e2e.ts",
 			],
 			dest: ".temp/lucca-ui-ts.js",
 			options: {
@@ -24,13 +23,6 @@ module.exports = function(grunt, options){
 				"dist/lucca-ui.d.ts",
 				"ts/**/*.spec.ts",
 			], 
-			outDir: ".tests",
-			options: {
-				fast: 'never'
-			}
-		},
-		e2e:{
-			src: ["ts/**/*.e2e.ts"], 
 			outDir: ".tests",
 			options: {
 				fast: 'never'

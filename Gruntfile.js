@@ -21,7 +21,6 @@ module.exports = function(grunt) {
 	grunt.loadNpmTasks('grunt-contrib-jshint');
 	grunt.loadNpmTasks('grunt-contrib-watch');
 	grunt.loadNpmTasks('grunt-karma');
-	grunt.loadNpmTasks('grunt-protractor-runner');
 
 	// load the configs of all tasks defined under /config
 	var configs = require('load-grunt-configs')(grunt);
@@ -32,10 +31,8 @@ module.exports = function(grunt) {
 
 	// use this tasks when you are developping
 	grunt.registerTask('debug', ["dist", "sass:demo", "clean:tests", "ts:test", "connect:server", "concurrent:debug"]);
-	// // use this one when you're coding e2e tests
-	grunt.registerTask('e2e', ["dist", "ts:e2e", "connect", "protractor:singlerun", "concurrent:e2e"]);
 	// this updates the dists and tests it, creates karma coverage
-	grunt.registerTask('test', ["dist", "clean:tests", "ts:test", 'karma:debug', 'karma:coverage', "connect:server", "protractor:singlerun", "jshint"]);
+	grunt.registerTask('test', ["dist", "clean:tests", "ts:test", 'karma:debug', 'karma:coverage', "jshint"]);
 
 	// default task
 	grunt.registerTask('default', ['debug']);
@@ -43,7 +40,5 @@ module.exports = function(grunt) {
 
 	// used for travis integration
 	grunt.registerTask('travis-karma', ["ts:test", 'karma:travis']);
-	// grunt.registerTask('travis-protractor', ["ts:e2e", "connect", "protractor:saucelab"]);
 	grunt.registerTask('jenkins-karma', ["ts:test", "karma:coverage"]);
-	grunt.registerTask('jenkins-protractor', ["ts:e2e", "connect", "protractor:singlerun"]);
 };

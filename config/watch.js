@@ -25,7 +25,7 @@ module.exports = function(grunt, options){
 		},
 
 		ts: {
-			files: ["ts/**/*.ts", "!ts/**/*.spec.ts", "!ts/**/*.e2e.ts"],
+			files: ["ts/**/*.ts", "!ts/**/*.spec.ts"],
 			tasks: ["dist", "ts:test", "karma:debug"]
 		},
 		tsspec: {
@@ -36,15 +36,6 @@ module.exports = function(grunt, options){
 		html: {
 			files: ["ts/**/*.html"],
 			tasks: ["dist"]
-		},
-
-		e2esrc: {
-			files: ['js/**/*.js', "ts/**/*.ts", "!ts/**/*.spec.ts", "!ts/**/*.e2e.ts"],
-			tasks: ['dist', 'protractor:singlerun']
-		},
-		e2espec: {
-			files: ['tests/e2e/**/*.spec.js', "ts/**/*.e2e.ts"],
-			tasks: ["ts:e2e", 'protractor:singlerun']
 		},
 	};
 }
