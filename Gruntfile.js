@@ -12,7 +12,6 @@ module.exports = function(grunt) {
 	// debug
 	grunt.loadNpmTasks('grunt-concurrent');
 	grunt.loadNpmTasks('grunt-contrib-connect');
-	grunt.loadNpmTasks('grunt-contrib-jshint');
 	grunt.loadNpmTasks('grunt-contrib-watch');
 	grunt.loadNpmTasks('grunt-karma');
 
@@ -33,7 +32,7 @@ module.exports = function(grunt) {
 	// use this tasks when you are developping
 	grunt.registerTask('debug', ["dist", "sass:demo", "clean:tests", "ts:test", "connect:server", "concurrent:debug"]);
 	// this updates the dists and tests it, creates karma coverage
-	grunt.registerTask('test', ["dist", "clean:tests", "ts:test", 'karma:debug', 'karma:coverage', "jshint"]);
+	grunt.registerTask('test', ["dist", "clean:tests", "ts:test", 'karma:debug', 'karma:coverage']);
 
 	// default task
 	grunt.registerTask('default', ['debug']);

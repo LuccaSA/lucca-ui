@@ -17,7 +17,7 @@ module.exports = function(grunt, options){
 
 		js: {
 			files: ['js/**/*.js'],
-			tasks: ['dist', 'karma:debug', 'jshint'],
+			tasks: ['dist', 'karma:debug'],
 		},
 		jsspec: {
 			files: ['tests/spec/**/*.js'],

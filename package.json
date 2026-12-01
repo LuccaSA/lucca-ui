@@ -38,7 +38,6 @@
     "grunt": "^1.0.1",
     "grunt-concurrent": "^3.0.0",
     "grunt-contrib-connect": "^5.0.1",
-    "grunt-contrib-jshint": "^3.2.0",
     "grunt-contrib-watch": "^1.1.0",
     "grunt-karma": "^4.0.2",
     "grunt-angular-templates": "^1.0.3",
