@@ -10,9 +10,7 @@ module.exports = function(grunt) {
 	grunt.loadNpmTasks('grunt-angular-templates');
 
 	// debug
-	grunt.loadNpmTasks('grunt-concurrent');
 	grunt.loadNpmTasks('grunt-contrib-connect');
-	grunt.loadNpmTasks('grunt-contrib-watch');
 	grunt.loadNpmTasks('grunt-karma');
 
 	grunt.registerMultiTask('ts', 'Compile TypeScript with tsc', function() {
@@ -30,7 +28,7 @@ module.exports = function(grunt) {
 	grunt.registerTask('dist', ["clean:dist", "ts:dist", "ngtemplates:dist", 'concat:standard', 'uglify:standard', 'sass:dist', "copy:tsdefinitions", "copy:demolibs"]);
 
 	// use this tasks when you are developping
-	grunt.registerTask('debug', ["dist", "sass:demo", "clean:tests", "ts:test", "connect:server", "concurrent:debug"]);
+	grunt.registerTask('debug', ["dist", "sass:demo", "connect:server:keepalive"]);
 	// this updates the dists and tests it, creates karma coverage
 	grunt.registerTask('test', ["dist", "clean:tests", "ts:test", 'karma:debug', 'karma:coverage']);
 
