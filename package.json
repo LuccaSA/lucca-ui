@@ -92,7 +92,6 @@
     "build": "grunt dist"
   },
   "volta": {
-    "node": "26.14.0",
-    "yarn": "1.21.1"
+    "node": "26.14.0"
   }
 }
