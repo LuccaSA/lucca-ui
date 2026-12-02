@@ -1,4 +1,4 @@
-module lui {
+namespace lui {
 	"use strict";
 	export interface IFilterService extends ng.IFilterService {
 		(name: "luifDuration"): (input: any, showSign?: boolean, unit?: string, precision?: string) => string;

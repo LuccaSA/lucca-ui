@@ -1,4 +1,4 @@
-module Lui {
+namespace Lui {
 	"use strict";
 	interface IFormlyConfig {
 		setType(type: { name: string, templateUrl: string }): void;

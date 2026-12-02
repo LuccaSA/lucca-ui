@@ -19,7 +19,7 @@
 @if map-get($pluginVars, enabled) {
 	@at-root #{$namespace} {
 
-		#{$prefix}.tooltip {
+		#{$prefix}.tooltip, %lui_tooltip {
 			position: absolute;
 			z-index: map-gets($pluginVars, tooltip, zIndex);
 			pointer-events: none;
@@ -102,7 +102,7 @@
 		// Coloring support
 		// ============================================================
 
-		#{$prefix}.tooltip {
+		#{$prefix}.tooltip, %lui_tooltip {
 			@include lui_nguibs_tooltip_coloring(map-gets($pluginVars, tooltip, defaultColoring));
 
 			@each $name, $scheme in luiPalettes() {

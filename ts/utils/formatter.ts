@@ -1,11 +1,11 @@
-module lui {
+namespace lui {
 	"use strict";
 	export interface IFormatter<T> {
 		parseValue(value: any): T;
 		formatValue(value: T): any;
 	}
 }
-module lui.formatter {
+namespace lui.formatter {
 	"use strict";
 	export class MomentFormatter implements IFormatter<moment.Moment> {
 		private format: string;

@@ -1,8 +1,8 @@
-declare module lui {
+declare namespace lui {
 }
-declare module lui.cloak {
+declare namespace lui.cloak {
 }
-declare module lui {
+declare namespace lui {
     interface IConfig {
         parentTagIdClass?: string;
         parentElt?: ng.IAugmentedJQuery;
@@ -18,9 +18,9 @@ declare module lui {
         setConfig(config: IConfig): void;
     }
 }
-declare module lui.config {
+declare namespace lui.config {
 }
-declare module lui.datepicker {
+declare namespace lui.datepicker {
     class CalendarDate {
         date: moment.Moment;
         disabled: boolean;
@@ -54,7 +54,7 @@ declare module lui.datepicker {
     enum CalendarMode {
         Days = 0,
         Months = 1,
-        Years = 2,
+        Years = 2
     }
     interface ICalendarScope extends ng.IScope {
         customClass: (date: moment.Moment, mode?: CalendarMode) => string;
@@ -83,7 +83,7 @@ declare module lui.datepicker {
         customClass?: (modelValue: any, viewValue: any) => boolean;
     }
 }
-declare module lui.datepicker {
+declare namespace lui.datepicker {
     abstract class CalendarController {
         protected calendarCnt: number;
         protected currentDate: moment.Moment;
@@ -101,32 +101,32 @@ declare module lui.datepicker {
         protected constructDayLabels(): string[];
         protected assignClasses(): void;
         protected abstract selectDate(date: moment.Moment): void;
-        private setMinMode(mode);
-        private assignDayClasses();
-        private assignMonthClasses();
-        private assignYearClasses();
-        private initCalendarScopeMethods($scope);
-        private constructCalendar(start, offset);
-        private constructDates(start, unitOfTime);
-        private constructWeeks(monthStart);
-        private constructWeek(weekStart, monthStart);
-        private extractDays();
-        private extractMonths();
-        private extractYears();
-        private changeCurrentDate(offset);
+        private setMinMode;
+        private assignDayClasses;
+        private assignMonthClasses;
+        private assignYearClasses;
+        private initCalendarScopeMethods;
+        private constructCalendar;
+        private constructDates;
+        private constructWeeks;
+        private constructWeek;
+        private extractDays;
+        private extractMonths;
+        private extractYears;
+        private changeCurrentDate;
     }
 }
-declare module lui.datepicker {
+declare namespace lui.datepicker {
 }
-declare module lui.datepicker {
+declare namespace lui.datepicker {
 }
-declare module lui.departmentpicker {
+declare namespace lui.departmentpicker {
     interface IDepartmentPickerFilters extends ng.IFilterService {
         (name: "departmentFilter"): (departments: IDepartment[], clue: string) => IDepartment[];
     }
     function DepartmentFilter(): ((departments: IDepartment[], clue: string) => IDepartment[]);
 }
-declare module lui.departmentpicker {
+declare namespace lui.departmentpicker {
     interface IDepartment {
         id: number;
         name: string;
@@ -140,8 +140,8 @@ declare module lui.departmentpicker {
     }
     type IDepartmentTree = ITree<IDepartment>;
 }
-declare module lui.departmentpicker {
-    const MAGIC_PAGING: number;
+declare namespace lui.departmentpicker {
+    const MAGIC_PAGING = 15;
     class LuidDepartmentPickerController {
         static IID: string;
         static $inject: Array<string>;
@@ -152,15 +152,15 @@ declare module lui.departmentpicker {
         private departments;
         constructor($scope: ILuidDepartmentPickerScope, $filter: IDepartmentPickerFilters, departmentPickerService: IDepartmentPickerService);
         setNgModelCtrl(ngModelCtrl: ng.INgModelController): void;
-        private initScope();
-        private initDepartments();
-        private filterDepartments(clue?);
-        private setViewValue(department);
+        private initScope;
+        private initDepartments;
+        private filterDepartments;
+        private setViewValue;
     }
 }
-declare module lui.departmentpicker {
+declare namespace lui.departmentpicker {
 }
-declare module lui.departmentpicker {
+declare namespace lui.departmentpicker {
     interface ILuidDepartmentPickerScope extends ng.IScope {
         internal: {
             selectedDepartment: IDepartment;
@@ -173,12 +173,12 @@ declare module lui.departmentpicker {
         search(clue: string): void;
     }
 }
-declare module lui.departmentpicker {
+declare namespace lui.departmentpicker {
     interface IDepartmentPickerService {
         getDepartments(): ng.IPromise<IDepartment[]>;
     }
 }
-declare module lui {
+declare namespace lui {
     interface IFilterService extends ng.IFilterService {
         (name: "luifDuration"): (input: any, showSign?: boolean, unit?: string, precision?: string) => string;
         (name: "luifPlaceholder"): (input: any, placeholder: string) => string;
@@ -200,11 +200,11 @@ declare module lui {
         constructor(unformatted: IPeriod, formatter?: IFormatter<moment.Moment>);
     }
 }
-declare module Lui.Filters {
+declare namespace Lui.Filters {
 }
-declare module Lui {
+declare namespace Lui {
 }
-declare module lui {
+declare namespace lui {
     interface IField {
         key: string;
         type: string;
@@ -231,9 +231,9 @@ declare module lui {
         allowClear?: boolean;
     }
 }
-declare module lui.apiselect {
+declare namespace lui.apiselect {
 }
-declare module lui.apiselect {
+declare namespace lui.apiselect {
     interface IStandardApiResource {
         id: string | number;
         name: string;
@@ -246,7 +246,7 @@ declare module lui.apiselect {
         get(clue: string, api: string, additionalFilter?: string, paging?: string, order?: string): ng.IPromise<IStandardApiResource[]>;
     }
 }
-declare module lui.iban {
+declare namespace lui.iban {
     interface IbanChecker {
         isValid(value: string): boolean;
     }
@@ -262,15 +262,15 @@ declare module lui.iban {
         constructor($scope: ILuidIbanScope, iban: IbanChecker);
         setNgModelCtrl(ngModelCtrl: ng.INgModelController): void;
         setInputs(elt: ng.IAugmentedJQuery): void;
-        private initScope();
-        private getViewValue();
-        private setViewValue(iban);
-        private setTouched();
-        private focusCountryInput();
-        private focusControlInput();
+        private initScope;
+        private getViewValue;
+        private setViewValue;
+        private setTouched;
+        private focusCountryInput;
+        private focusControlInput;
     }
 }
-declare module lui.iban {
+declare namespace lui.iban {
     class LuidIban implements ng.IDirective {
         static IID: string;
         restrict: string;
@@ -284,7 +284,7 @@ declare module lui.iban {
         }, ctrls: [LuidIbanController, ng.INgModelController]): void;
     }
 }
-declare module lui.iban {
+declare namespace lui.iban {
     interface ILuidIbanScope extends ng.IScope {
         countryCode: string;
         controlKey: string;
@@ -301,13 +301,13 @@ declare module lui.iban {
         setTouched(): void;
     }
 }
-declare module lui.iban {
+declare namespace lui.iban {
     interface ILuidIbanValidators extends ng.IModelValidators {
         iban: () => boolean;
         maxlength: () => boolean;
     }
 }
-declare module lui.iban {
+declare namespace lui.iban {
     class LuidSelectNext implements ng.IDirective {
         static IID: string;
         restrict: string;
@@ -315,14 +315,14 @@ declare module lui.iban {
         link(scope: ng.IScope, element: ng.IAugmentedJQuery, attrs: ng.IAttributes): void;
     }
 }
-declare module lui {
+declare namespace lui {
     interface IFile {
         id?: string;
         name?: string;
         href: string;
     }
 }
-declare module lui.imagepicker {
+declare namespace lui.imagepicker {
     class LuidImageCropper implements angular.IDirective {
         static IID: string;
         controller: string;
@@ -338,11 +338,11 @@ declare module lui.imagepicker {
         link: ng.IDirectiveLinkFn;
     }
 }
-declare module lui.imagepicker {
+declare namespace lui.imagepicker {
 }
-declare module lui.imagepicker {
+declare namespace lui.imagepicker {
 }
-declare module lui {
+declare namespace lui {
     interface INotifyService {
         error(message: string, details?: string): void;
         warning(message: string, details?: string): void;
@@ -352,7 +352,7 @@ declare module lui {
         loading(loadingPromise: ng.IPromise<string>, message?: string, cancelFn?: () => void): void;
     }
 }
-declare module lui.notify {
+declare namespace lui.notify {
     class NotifyService implements INotifyService {
         static IID: string;
         static $inject: Array<string>;
@@ -370,12 +370,12 @@ declare module lui.notify {
         alert(message: string, okLabel?: string, cancelLabel?: string): ng.IPromise<boolean>;
         confirm(message: string, okLabel?: string, cancelLabel?: string): ng.IPromise<boolean>;
         loading(loadingPromise: ng.IPromise<string>, message?: string, cancelFn?: () => void): void;
-        private openModal(templateUrl, message, okLabel, cancelLabel, preventDismiss);
+        private openModal;
     }
 }
-declare module lui.progressbar {
+declare namespace lui.progressbar {
 }
-declare module lui {
+declare namespace lui {
     interface IProgressBarService {
         addProgressBar(palette?: string): void;
         startListening(httpRequestMethods?: string[]): void;
@@ -386,9 +386,9 @@ declare module lui {
         complete(): void;
     }
 }
-declare module lui.progressbar {
+declare namespace lui.progressbar {
 }
-declare module lui.tablegrid {
+declare namespace lui.tablegrid {
     interface ITree {
         node: IHeader;
         children: ITree[];
@@ -417,17 +417,17 @@ declare module lui.tablegrid {
         NONE = 0,
         TEXT = 1,
         SELECT = 2,
-        MULTISELECT = 3,
+        MULTISELECT = 3
     }
 }
-declare module lui.tablegrid {
+declare namespace lui.tablegrid {
     class LuidTableGridController {
         static IID: string;
         static $inject: Array<string>;
         constructor($filter: IFilterService, $scope: IDataGridScope, $translate: angular.translate.ITranslateService, $timeout: ng.ITimeoutService);
     }
 }
-declare module lui.tablegrid {
+declare namespace lui.tablegrid {
     interface ILuidTableGridAttributes extends ng.IAttributes {
         height: string;
         heightType: string;
@@ -459,9 +459,9 @@ declare module lui.tablegrid {
         link: ng.IDirectiveLinkFn;
     }
 }
-declare module lui.tablegrid {
+declare namespace lui.tablegrid {
 }
-declare module lui.tablegrid {
+declare namespace lui.tablegrid {
     interface IDataGridScope extends angular.IScope {
         FilterTypeEnum: {
             NONE: FilterType;
@@ -508,7 +508,7 @@ declare module lui.tablegrid {
         updateViewAfterOrderBy: () => void;
     }
 }
-declare module lui.translate {
+declare namespace lui.translate {
     const LANGUAGES_TO_CODE: {
         [language: string]: number;
     };
@@ -540,7 +540,7 @@ declare module lui.translate {
         translationId: number;
     }
 }
-declare module lui.translate {
+declare namespace lui.translate {
     class LuidTranslationsListController {
         static IID: string;
         static $inject: string[];
@@ -548,9 +548,9 @@ declare module lui.translate {
         constructor($scope: ILuidTranslationsListScope, $translate: ng.translate.ITranslateService, $timeout: ng.ITimeoutService);
     }
 }
-declare module lui.translate {
+declare namespace lui.translate {
 }
-declare module lui.translate {
+declare namespace lui.translate {
     interface ILuidTranslationsListScope extends ng.IScope {
         cultures: string[];
         currentCulture: string;
@@ -573,9 +573,9 @@ declare module lui.translate {
         getUniqueId(culture: string, index: number): string;
     }
 }
-declare module lui.userpicker {
+declare namespace lui.userpicker {
 }
-declare module lui.userpicker {
+declare namespace lui.userpicker {
     interface IUserLookup {
         id: number;
         firstName: string;
@@ -595,9 +595,9 @@ declare module lui.userpicker {
         value?: string;
     }
 }
-declare module lui.userpicker {
-    const MAGIC_PAGING: number;
-    const MAX_SEARCH_LIMIT: number;
+declare namespace lui.userpicker {
+    const MAGIC_PAGING = 15;
+    const MAX_SEARCH_LIMIT = 10000;
     class LuidUserPickerController {
         static IID: string;
         static $inject: Array<string>;
@@ -606,20 +606,20 @@ declare module lui.userpicker {
         private userPickerService;
         private clue;
         constructor($scope: ILuidUserPickerScope, $q: ng.IQService, userPickerService: IUserPickerService);
-        private initializeScope();
-        private tidyUp(users, clue?);
-        private refresh(clue?);
-        private getUsers(clue?);
-        private tidyUpAndAssign(allUsers, clue);
-        private resetUsers();
-        private getFilter(clue);
+        private initializeScope;
+        private tidyUp;
+        private refresh;
+        private getUsers;
+        private tidyUpAndAssign;
+        private resetUsers;
+        private getFilter;
     }
 }
-declare module lui.userpicker {
+declare namespace lui.userpicker {
 }
-declare module lui.userpicker {
+declare namespace lui.userpicker {
 }
-declare module lui.userpicker {
+declare namespace lui.userpicker {
     interface ILuidUserPickerScope extends ng.IScope {
         placeholder: string;
         allowClear: boolean;
@@ -651,7 +651,7 @@ declare module lui.userpicker {
         onOpen(isOpen: boolean): void;
     }
 }
-declare module lui.userpicker {
+declare namespace lui.userpicker {
     interface IUserPickerService {
         getMyId(): ng.IPromise<number>;
         getMe(): ng.IPromise<IUserLookup>;
@@ -664,27 +664,27 @@ declare module lui.userpicker {
         setCustomHttpService(httpService: ng.IHttpService): void;
     }
 }
-declare module lui {
+declare namespace lui {
     interface IFormatter<T> {
         parseValue(value: any): T;
         formatValue(value: T): any;
     }
 }
-declare module lui.formatter {
+declare namespace lui.formatter {
     class MomentFormatter implements IFormatter<moment.Moment> {
         private format;
         constructor(format?: string);
         parseValue(value: any): moment.Moment;
         formatValue(value: moment.Moment): any;
-        private parseMoment(value);
-        private parseDate(value);
-        private parseString(value);
-        private formatMoment(value);
-        private formatDate(value);
-        private formatString(value);
+        private parseMoment;
+        private parseDate;
+        private parseString;
+        private formatMoment;
+        private formatDate;
+        private formatString;
     }
 }
-declare module lui.popover {
+declare namespace lui.popover {
     interface IPopoverController {
         toggle($event?: ng.IAngularEvent): void;
         open($event?: ng.IAngularEvent): void;
@@ -706,14 +706,14 @@ declare module lui.popover {
         toggle($event?: ng.IAngularEvent): void;
     }
 }
-declare module lui.scroll {
+declare namespace lui.scroll {
 }
-declare module lui {
+declare namespace lui {
     interface IUploaderService {
         postFromUrl(url: string, fileName: string): ng.IPromise<IFile>;
         postDataURI(dataURI: string, fileName: string): ng.IPromise<IFile>;
         postBlob(blob: Blob, fileName: string): ng.IPromise<IFile>;
     }
 }
-declare module lui.upload {
+declare namespace lui.upload {
 }

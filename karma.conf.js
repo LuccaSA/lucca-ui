@@ -40,18 +40,12 @@ module.exports = function(config) {
 
 		plugins: [
 			'karma-jasmine',
-			'karma-phantomjs-launcher',
-			'karma-junit-reporter',
+			'karma-chrome-launcher',
 			'karma-coverage',
 		],
 
-		browsers: ['PhantomJS'],
+		browsers: ['ChromeHeadless'],
 		reporters: ['progress', 'coverage'],
-		junitReporter: {
-			outputFile: 'karma-results.xml',
-			useBrowserName: false,
-			suite: 'Lucca-ui'
-		},
 		coverageReporter: {
 			type : 'html',
 			dir : 'coverage/',

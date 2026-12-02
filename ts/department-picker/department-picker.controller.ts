@@ -1,4 +1,4 @@
-module lui.departmentpicker {
+namespace lui.departmentpicker {
 	"use strict";
 
 	export const MAGIC_PAGING = 15;

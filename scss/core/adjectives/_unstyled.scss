@@ -16,20 +16,20 @@
 
 		// Lists
 		// ====
-		ul#{$prefix}.unstyled,
+		ul#{$prefix}.unstyled, %lui_ul_unstyled,
 		ol#{$prefix}.unstyled {
 			@extend %lui_unstyled_list;
 		}
 
 		// Links
 		// ====
-		a#{$prefix}.unstyled {
+		a#{$prefix}.unstyled, %lui_a_unstyled {
 			text-decoration: none;
 		}
 
 		// Buttons
 		// =====
-		button#{$prefix}.unstyled {
+		button#{$prefix}.unstyled, %lui_button_unstyled {
 			cursor: pointer;
 			border: none;
 			text-decoration: none;

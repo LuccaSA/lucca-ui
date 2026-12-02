@@ -1,4 +1,4 @@
-module Lui.Filters {
+namespace Lui.Filters {
 	"use strict";
 
 	interface IDiacriticsMapRow {

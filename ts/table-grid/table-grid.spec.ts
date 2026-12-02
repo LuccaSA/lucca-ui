@@ -1,4 +1,4 @@
 
-module lui.tablegrid.test {
+namespace lui.tablegrid.test {
 	"use strict";
 }

@@ -1,6 +1,5 @@
-module lui.imagepicker {
+namespace lui.imagepicker {
 	"use strict";
-	/* tslint:disable */
 	angular.module("lui.crop").config(["$translateProvider", function ($translateProvider) {
 		$translateProvider.translations("en", {
 			"LUIIMGPICKER_UPLOAD_IMAGE": "change picture",
@@ -59,5 +58,4 @@ module lui.imagepicker {
 			"LUIIMGCROPPER_DO_NOT_CROP": "Nie przycinaj",
 		});
 	}]);
-	/* tslint:enable */
 }

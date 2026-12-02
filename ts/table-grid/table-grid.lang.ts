@@ -1,4 +1,4 @@
-module lui.tablegrid {
+namespace lui.tablegrid {
 	"use strict";
 	angular.module("lui.tablegrid").config(["$translateProvider", function ($translateProvider: angular.translate.ITranslateProvider): void {
 		$translateProvider.translations("en", {

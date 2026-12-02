@@ -1,4 +1,4 @@
-module lui.cloak {
+namespace lui.cloak {
 	"use strict";
 	// ==========================================
 	// ---- inspired by //http://blogs.infinitesquare.com/b/seb/archives/pourquoi-il-ne-faut-pas-utiliser-ngcloak#.Vwt0saSLSUk

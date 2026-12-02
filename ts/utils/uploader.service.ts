@@ -1,4 +1,4 @@
-module lui {
+namespace lui {
 	"use strict";
 	export interface IUploaderService {
 		postFromUrl(url: string, fileName: string): ng.IPromise<IFile>;
@@ -6,7 +6,7 @@ module lui {
 		postBlob(blob: Blob, fileName: string): ng.IPromise<IFile>;
 	}
 }
-module lui.upload {
+namespace lui.upload {
 	"use strict";
 	class UploaderService implements IUploaderService {
 		public static IID: string = "uploaderService";
@@ -15,11 +15,11 @@ module lui.upload {
 		private mainApiUrl: string;
 		private $http: angular.IHttpService;
 		private $q: angular.IQService;
-		private _: UnderscoreStatic;
-		private moment: moment.MomentStatic;
+		private _: _.UnderscoreStatic;
+		private moment: typeof import("moment");
 
 
-		constructor($http: angular.IHttpService, $q: angular.IQService, _: UnderscoreStatic, moment: moment.MomentStatic) {
+		constructor($http: angular.IHttpService, $q: angular.IQService, _: _.UnderscoreStatic, moment: typeof import("moment")) {
 			this.mainApiUrl = "/api/v3/files";
 			this.$http = $http;
 			this.$q = $q;
@@ -28,7 +28,7 @@ module lui.upload {
 		}
 
 		public postFromUrl(url: string, fileName: string): ng.IPromise<IFile> {
-			let dfd = this.$q.defer();
+			let dfd = this.$q.defer<IFile>();
 
 			let req = new XMLHttpRequest();
 			req.open("GET", url, true);
@@ -36,9 +36,9 @@ module lui.upload {
 			req.onload = (event) => {
 				let blob = new Blob([req.response], {type: "image/jpeg"});
 				this.postBlob(blob, fileName)
-				.then((response: ng.IHttpPromiseCallbackArg<ApiResponseItem<IFile>>) => {
+				.then((response: any) => {
 					dfd.resolve(response);
-				}, (response: ng.IHttpPromiseCallbackArg<ApiError>) => {
+				}, (response: any) => {
 					dfd.reject(response.data.Message);
 				});
 			};
@@ -53,7 +53,7 @@ module lui.upload {
 		}
 
 		public postBlob(blob: Blob, fileName: string): ng.IPromise<IFile> {
-			let dfd = this.$q.defer();
+			let dfd = this.$q.defer<IFile>();
 			let url = this.mainApiUrl;
 			let fd = new FormData();
 			fd.append(fileName.substring(0, fileName.lastIndexOf(".")), blob, fileName);
@@ -99,9 +99,7 @@ module lui.upload {
 		public data: T;
 	}
 	class ApiError {
-	/* tslint:disable */
 		public Message: string;
-	/* tslint:enable */
 	}
 
 	angular.module("lui").service(UploaderService.IID, UploaderService);

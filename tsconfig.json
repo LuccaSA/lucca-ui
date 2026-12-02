@@ -1,14 +1,17 @@
 {
 	"compilerOptions": {
 		"target": "ES5",
-		"module": "commonjs",
+		"ignoreDeprecations": "6.0",
+		"strict": false,
+		"alwaysStrict": false,
+		"lib": ["dom", "es2015"],
+		"rootDir": "ts",
+		"outFile": ".temp/lucca-ui-ts.js",
+		"declaration": true,
 		"removeComments": true,
-		"sourceMap": false,
-		"experimentalDecorators": true,
-		"emitDecoratorMetadata": true
+		"types": ["angular", "angular-translate", "angular-ui-bootstrap", "iban", "jquery", "underscore"]
 	},
-	"exclude":[
-		"node_modules",
-		"bower_components"
-	]
+	"files": ["node_modules/moment/ts3.1-typings/moment.d.ts", "ts/modules.ts"],
+	"include": ["ts/**/*.ts"],
+	"exclude": ["ts/**/*.spec.ts"]
 }

@@ -1,4 +1,4 @@
-module lui.datepicker {
+namespace lui.datepicker {
 	"use strict";
 
 	// to auto focus the first date input
@@ -33,7 +33,7 @@ module lui.datepicker {
 		public static factory(): angular.IDirectiveFactory {
 			return () => { return new LuidDaterangePicker(); };
 		}
-		public link(scope: IDaterangePickerScope, element: angular.IAugmentedJQuery, attrs: { ngChange: string }, ctrls: any[]): void {
+		public link(scope: IDaterangePickerScope, element: angular.IAugmentedJQuery, attrs: angular.IAttributes, ctrls: any[]): void {
 			let ngModelCtrl = <ng.INgModelController>ctrls[0];
 			let drCtrl = <LuidDaterangePickerController>ctrls[1];
 			drCtrl.setNgModelCtrl(ngModelCtrl);

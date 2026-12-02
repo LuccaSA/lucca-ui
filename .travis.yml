@@ -1,9 +1,9 @@
 language: node_js
 node_js:
-  - "8.9.4"
+  - "26.14.0"
 
-before_script:
+addons:
+  chrome: stable
 
 script:
-  - grunt dist
-  - grunt travis-karma
+  - npm test

@@ -1,4 +1,4 @@
-module lui.apiselect {
+namespace lui.apiselect {
 	"use strict";
 	export interface IStandardApiResource {
 		id: string | number;

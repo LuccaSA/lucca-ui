@@ -1,4 +1,4 @@
-module lui {
+namespace lui {
 	"use strict";
 	export interface IFile {
 		id?: string;
@@ -6,7 +6,7 @@ module lui {
 		href: string;
 	}
 }
-module lui.imagepicker {
+namespace lui.imagepicker {
 	"use strict";
 	type ImageFormat = "image/jpeg" | "image/png";
 	const imageFormats = {
@@ -56,10 +56,8 @@ module lui.imagepicker {
 			let handleFileSelect = (evt) => {
 				let file = (evt.currentTarget as HTMLInputElement).files[0];
 				let reader = new FileReader();
-				/* tslint:disable */
 				// see https://github.com/Microsoft/TypeScript/issues/4163
 				reader.onload = (event: any) => {
-				/* tslint:enable */
 					scope.$apply(($scope) => {
 						scope.image = event.target.result;
 						scope.fileName = file.name;
@@ -86,7 +84,7 @@ module lui.imagepicker {
 		public static IID: string = "luidImageCropperController";
 		public static $inject: Array<string> = ["$scope", "moment", "$uibModal", "luisConfig"];
 
-		constructor($scope: IImageCropperScope, moment: moment.MomentStatic, $uibModal: angular.ui.bootstrap.IModalService, luisConfig: IConfig) {
+		constructor($scope: IImageCropperScope, moment: typeof import("moment"), $uibModal: angular.ui.bootstrap.IModalService, luisConfig: IConfig) {
 			$scope.image = "";
 			$scope.cropped = "";
 
@@ -130,7 +128,7 @@ module lui.imagepicker {
 		public static IID: string = "luidImageCropperModalController";
 		public static $inject: Array<string> = ["$scope", "$uibModalInstance", "moment", "image", "imageFormat", "croppingRatio", "cancelLabel"];
 
-		constructor($scope: IImageCropperScope, $uibModalInstance: ng.ui.bootstrap.IModalServiceInstance, moment: moment.MomentStatic, image: string, imageFormat: ImageFormat, fileName: string, croppingRatio: number, cancelLabel: string) {
+		constructor($scope: IImageCropperScope, $uibModalInstance: ng.ui.bootstrap.IModalServiceInstance, moment: typeof import("moment"), image: string, imageFormat: ImageFormat, fileName: string, croppingRatio: number, cancelLabel: string) {
 			let doClose: boolean = false;
 			$scope.image = image;
 			$scope.imageFormat = imageFormat;

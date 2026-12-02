@@ -1,4 +1,4 @@
-module lui {
+namespace lui {
 	"use strict";
 
 	angular.module("moment", []).factory("moment", () => moment );

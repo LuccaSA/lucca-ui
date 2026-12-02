@@ -1,4 +1,4 @@
-module lui {
+namespace lui {
 	"use strict";
 	export interface IProgressBarService {
 		addProgressBar(palette?: string): void;
@@ -11,7 +11,7 @@ module lui {
 	}
 }
 
-module lui.progressbar {
+namespace lui.progressbar {
 	"use strict";
 
 //==========================================

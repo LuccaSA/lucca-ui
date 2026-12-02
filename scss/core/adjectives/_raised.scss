@@ -17,11 +17,11 @@
 // Level 5: dialog, picker
 // ====
 @if luiTheme(adjective, raised, enabled) {
-	#{$prefix}.raised {
+	#{$prefix}.raised, %lui_raised {
 		@include lui_raised(1);
 	}
 	@for $i from 1 through length(luiTheme(adjective, raised, elevations)) {
-		#{$prefix}.raised[elevation="#{$i}"] {
+		#{$prefix}.raised[elevation="#{$i}"], %lui_raised[elevation="#{$i}"] {
 			@include lui_raised($i);
 		}
 	}

@@ -5,7 +5,7 @@
 
 		[uib-tooltip]:not([uib-tooltip=""]):not(a):not(button):not(.button) { cursor: help; }
 
-		#{$prefix}.tooltip {
+		#{$prefix}.tooltip, %lui_tooltip {
 			position: absolute;
 			z-index: map-gets($vars, z-index);
 			pointer-events: none;

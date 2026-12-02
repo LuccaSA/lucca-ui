@@ -1,4 +1,4 @@
-module lui.test {
+namespace lui.test {
 	"use strict";
 
 

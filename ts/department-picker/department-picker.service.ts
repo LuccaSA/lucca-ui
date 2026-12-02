@@ -1,4 +1,4 @@
-module lui.departmentpicker {
+namespace lui.departmentpicker {
 	"use strict";
 
 	export interface IDepartmentPickerService {

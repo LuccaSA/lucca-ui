@@ -1,4 +1,4 @@
-module lui.userpicker {
+namespace lui.userpicker {
 	"use strict";
 	export interface IUserLookup {
 		id: number;

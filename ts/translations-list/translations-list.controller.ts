@@ -1,4 +1,4 @@
-module lui.translate {
+namespace lui.translate {
 	"use strict";
 
 	export class LuidTranslationsListController {

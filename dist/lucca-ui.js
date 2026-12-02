@@ -1,8 +1,18 @@
-var __extends = (this && this.__extends) || function (d, b) {
-    for (var p in b) if (b.hasOwnProperty(p)) d[p] = b[p];
-    function __() { this.constructor = d; }
-    d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
-};
+var __extends = (this && this.__extends) || (function () {
+    var extendStatics = function (d, b) {
+        extendStatics = Object.setPrototypeOf ||
+            ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+            function (d, b) { for (var p in b) if (Object.prototype.hasOwnProperty.call(b, p)) d[p] = b[p]; };
+        return extendStatics(d, b);
+    };
+    return function (d, b) {
+        if (typeof b !== "function" && b !== null)
+            throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+    };
+})();
 var lui;
 (function (lui) {
     "use strict";
@@ -39,7 +49,6 @@ var lui;
 (function (lui) {
     "use strict";
 })(lui || (lui = {}));
-var lui;
 (function (lui) {
     var config;
     (function (config_1) {
@@ -135,8 +144,9 @@ var lui;
         var CalendarDay = (function (_super) {
             __extends(CalendarDay, _super);
             function CalendarDay(date) {
-                _super.call(this, date);
-                this.dayNum = date.date();
+                var _this = _super.call(this, date) || this;
+                _this.dayNum = date.date();
+                return _this;
             }
             return CalendarDay;
         }(CalendarDate));
@@ -147,12 +157,12 @@ var lui;
             return Shortcut;
         }());
         datepicker.Shortcut = Shortcut;
+        var CalendarMode;
         (function (CalendarMode) {
             CalendarMode[CalendarMode["Days"] = 0] = "Days";
             CalendarMode[CalendarMode["Months"] = 1] = "Months";
             CalendarMode[CalendarMode["Years"] = 2] = "Years";
-        })(datepicker.CalendarMode || (datepicker.CalendarMode = {}));
-        var CalendarMode = datepicker.CalendarMode;
+        })(CalendarMode = datepicker.CalendarMode || (datepicker.CalendarMode = {}));
     })(datepicker = lui.datepicker || (lui.datepicker = {}));
 })(lui || (lui = {}));
 var lui;
@@ -536,9 +546,8 @@ var lui;
         var LuidDatePickerController = (function (_super) {
             __extends(LuidDatePickerController, _super);
             function LuidDatePickerController($scope, $log, $timeout) {
-                var _this = this;
-                _super.call(this, $scope, $log);
-                this.$scope = $scope;
+                var _this = _super.call(this, $scope, $log) || this;
+                _this.$scope = $scope;
                 $scope.togglePopover = function ($event) {
                     _this.togglePopover($event);
                 };
@@ -595,6 +604,7 @@ var lui;
                     }
                     _this.validate();
                 };
+                return _this;
             }
             LuidDatePickerController.prototype.setNgModelCtrl = function (ngModelCtrl) {
                 var _this = this;
@@ -764,10 +774,9 @@ var lui;
         var LuidDaterangePickerController = (function (_super) {
             __extends(LuidDaterangePickerController, _super);
             function LuidDaterangePickerController($scope, $filter, $log) {
-                var _this = this;
-                _super.call(this, $scope, $log);
-                this.$scope = $scope;
-                this.$filter = $filter;
+                var _this = _super.call(this, $scope, $log) || this;
+                _this.$scope = $scope;
+                _this.$filter = $filter;
                 $scope.internal = {};
                 switch (moment.locale()) {
                     case "fr":
@@ -803,7 +812,7 @@ var lui;
                         $scope.toLabel = "To";
                         break;
                 }
-                this.rangeFormatDictionary = {
+                _this.rangeFormatDictionary = {
                     en: {
                         other: $scope.rangeFormat
                     }
@@ -898,6 +907,7 @@ var lui;
                     _this.closePopover();
                     $event.stopPropagation();
                 };
+                return _this;
             }
             LuidDaterangePickerController.prototype.setElement = function (element) {
                 this.element = element;
@@ -1602,7 +1612,7 @@ var lui;
                 });
                 $scope.refresh = function (clue) {
                     _this.offset = 0;
-                    var paging = "0," + MAGIC_PAGING;
+                    var paging = "0,".concat(MAGIC_PAGING);
                     service.get(clue, $scope.api, $scope.filter, paging, $scope.orderBy)
                         .then(function (choices) {
                         $scope.choices = choices;
@@ -1612,7 +1622,7 @@ var lui;
                 var loadingPromise;
                 $scope.loadMore = function (clue) {
                     if (!loadingPromise) {
-                        var paging = _this.offset + "," + (_this.offset + MAGIC_PAGING);
+                        var paging = "".concat(_this.offset, ",").concat(_this.offset + MAGIC_PAGING);
                         $scope.choices.push({ id: 0, loading: true, name: "" });
                         loadingPromise = service.get(clue, $scope.api, $scope.filter, paging, $scope.orderBy)
                             .then(function (nextChoices) {
@@ -1653,9 +1663,9 @@ var lui;
             }
             StandardApiService.prototype.get = function (clue, api, additionalFilter, paging, order) {
                 var clueFilter = !!clue ? "name=like," + clue : undefined;
-                var pagingFilter = paging ? "paging=" + paging : undefined;
+                var pagingFilter = paging ? "paging=".concat(paging) : undefined;
                 var fields = "fields=id,name";
-                var orderBy = !!order ? "orderBy=" + order : undefined;
+                var orderBy = !!order ? "orderBy=".concat(order) : undefined;
                 var filter = _.reject([fields, clueFilter, pagingFilter, additionalFilter, orderBy], function (i) { return !i; }).join("&");
                 return this.$http.get(api + "?" + filter)
                     .then(function (response) {
@@ -1861,7 +1871,6 @@ var lui;
 (function (lui) {
     "use strict";
 })(lui || (lui = {}));
-var lui;
 (function (lui) {
     var imagepicker;
     (function (imagepicker) {
@@ -2209,7 +2218,6 @@ var lui;
 (function (lui) {
     "use strict";
 })(lui || (lui = {}));
-var lui;
 (function (lui) {
     var notify;
     (function (notify_1) {
@@ -2238,29 +2246,30 @@ var lui;
         var ErrorNotify = (function (_super) {
             __extends(ErrorNotify, _super);
             function ErrorNotify(message) {
-                _super.call(this, 20000, errorTemplate, message);
+                return _super.call(this, 20000, errorTemplate, message) || this;
             }
             return ErrorNotify;
         }(ANotify));
         var WarningNotify = (function (_super) {
             __extends(WarningNotify, _super);
             function WarningNotify(message) {
-                _super.call(this, 10000, warningTemplate, message);
+                return _super.call(this, 10000, warningTemplate, message) || this;
             }
             return WarningNotify;
         }(ANotify));
         var SuccessNotify = (function (_super) {
             __extends(SuccessNotify, _super);
             function SuccessNotify(message) {
-                _super.call(this, 5000, successTemplate, message);
+                return _super.call(this, 5000, successTemplate, message) || this;
             }
             return SuccessNotify;
         }(ANotify));
         var LoadingNotify = (function (_super) {
             __extends(LoadingNotify, _super);
             function LoadingNotify(scope, message) {
-                _super.call(this, 86400000, loadingTemplate, message);
-                this.scope = scope;
+                var _this = _super.call(this, 86400000, loadingTemplate, message) || this;
+                _this.scope = scope;
+                return _this;
             }
             return LoadingNotify;
         }(ANotify));
@@ -2496,7 +2505,6 @@ var lui;
 (function (lui) {
     "use strict";
 })(lui || (lui = {}));
-var lui;
 (function (lui) {
     var progressbar;
     (function (progressbar) {
@@ -2621,13 +2629,13 @@ var lui;
     var tablegrid;
     (function (tablegrid) {
         "use strict";
+        var FilterType;
         (function (FilterType) {
             FilterType[FilterType["NONE"] = 0] = "NONE";
             FilterType[FilterType["TEXT"] = 1] = "TEXT";
             FilterType[FilterType["SELECT"] = 2] = "SELECT";
             FilterType[FilterType["MULTISELECT"] = 3] = "MULTISELECT";
-        })(tablegrid.FilterType || (tablegrid.FilterType = {}));
-        var FilterType = tablegrid.FilterType;
+        })(FilterType = tablegrid.FilterType || (tablegrid.FilterType = {}));
     })(tablegrid = lui.tablegrid || (lui.tablegrid = {}));
 })(lui || (lui = {}));
 var lui;
@@ -3295,7 +3303,7 @@ var lui;
                     return $scope.isDisabled ? "" : $translate.instant("LUID_TRANSLATIONSLIST_INPUT_VALUE");
                 };
                 $scope.getUniqueId = function (culture, index) {
-                    return culture + "_" + $scope.uniqueId + "_" + index;
+                    return "".concat(culture, "_").concat($scope.uniqueId, "_").concat(index);
                 };
             }
             LuidTranslationsListController.IID = "luidTranslationsList";
@@ -3735,10 +3743,10 @@ var lui;
                 var _this = this;
                 return this.tidyUp(allUsers, clue)
                     .then(function (neatUsers) {
+                    var _a;
                     _this.$scope.users = _this.$scope.users || [];
                     (_a = _this.$scope.users).push.apply(_a, _.filter(neatUsers, function (neatUser) { return !_.any(_this.$scope.users, function (user) { return user.id === neatUser.id; }); }));
                     return _this.$scope.users;
-                    var _a;
                 });
             };
             LuidUserPickerController.prototype.resetUsers = function () {
@@ -4017,13 +4025,13 @@ var lui;
                 if (paging === void 0) { paging = userpicker.MAGIC_PAGING; }
                 if (offset === void 0) { offset = 0; }
                 var pagingfilter = "paging=" + [offset, paging].join(",");
-                return this.$http.get(this.userLookUpApiUrl + "?" + filters + "&" + pagingfilter + "&" + this.userLookupFields)
+                return this.$http.get("".concat(this.userLookUpApiUrl, "?").concat(filters, "&").concat(pagingfilter, "&").concat(this.userLookupFields))
                     .then(function (response) {
                     return response.data.data.items;
                 });
             };
             UserPickerService.prototype.getUserById = function (id) {
-                return this.$http.get(this.userApiUrl + "?id=" + id.toString() + "&" + this.userLookupFields)
+                return this.$http.get("".concat(this.userApiUrl, "?id=").concat(id.toString(), "&").concat(this.userLookupFields))
                     .then(function (response) {
                     var users = response.data.data.items;
                     if (!users || users.length === 0) {
@@ -4043,7 +4051,7 @@ var lui;
             UserPickerService.prototype.getAdditionalProperties = function (user, properties) {
                 var _this = this;
                 var fields = _.map(properties, function (prop) { return prop.name; }).join(",");
-                return this.$http.get(this.userApiUrl + "?id=" + user.id.toString() + "&fields=" + fields)
+                return this.$http.get("".concat(this.userApiUrl, "?id=").concat(user.id.toString(), "&fields=").concat(fields))
                     .then(function (response) {
                     var users = response.data.data.items;
                     var result = new Array();
@@ -4122,7 +4130,6 @@ var lui;
 (function (lui) {
     "use strict";
 })(lui || (lui = {}));
-var lui;
 (function (lui) {
     var formatter;
     (function (formatter) {
@@ -4239,7 +4246,7 @@ var lui;
                 scope: { luidOnScrollBottom: "&" },
                 link: function ($scope, element) {
                     element.bind("scroll", function (eventArg) {
-                        var target = eventArg.target || event.srcElement;
+                        var target = (eventArg.target || event.srcElement);
                         var scrollbarHeight = target.scrollHeight - target.clientHeight;
                         if (Math.abs(scrollbarHeight - target.scrollTop) < 2 && !!$scope.luidOnScrollBottom) {
                             $scope.luidOnScrollBottom();
@@ -4254,7 +4261,6 @@ var lui;
 (function (lui) {
     "use strict";
 })(lui || (lui = {}));
-var lui;
 (function (lui) {
     var upload;
     (function (upload) {

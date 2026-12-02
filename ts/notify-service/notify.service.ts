@@ -1,4 +1,4 @@
-module lui {
+namespace lui {
 	"use strict";
 	export interface INotifyService {
 		error(message: string, details?: string): void;
@@ -9,7 +9,7 @@ module lui {
 		loading(loadingPromise: ng.IPromise<string>, message?: string, cancelFn?: () => void): void;
 	}
 }
-module lui.notify {
+namespace lui.notify {
 	"use strict";
 	class Log {
 		public message: string;
