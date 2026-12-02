@@ -8,6 +8,7 @@
 		"rootDir": "ts",
 		"outFile": ".temp/lucca-ui-ts.js",
 		"declaration": true,
+		"removeComments": true,
 		"types": ["angular", "angular-translate", "angular-ui-bootstrap", "iban", "jquery", "underscore"]
 	},
 	"files": ["node_modules/moment/ts3.1-typings/moment.d.ts", "ts/modules.ts"],

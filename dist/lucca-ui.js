@@ -32,9 +32,6 @@ var lui;
     var cloak;
     (function (cloak) {
         "use strict";
-        // ==========================================
-        // ---- inspired by //http://blogs.infinitesquare.com/b/seb/archives/pourquoi-il-ne-faut-pas-utiliser-ngcloak#.Vwt0saSLSUk
-        // ==========================================
         angular.module("lui").directive("luiCloak", ["$timeout", function ($timeout) {
                 return {
                     restrict: "A",
@@ -56,7 +53,7 @@ var lui;
     var config;
     (function (config_1) {
         "use strict";
-        var LuipConfig = /** @class */ (function () {
+        var LuipConfig = (function () {
             function LuipConfig($uibModalProvider) {
                 var _this = this;
                 this.$get = ["$log", function ($log) {
@@ -83,10 +80,9 @@ var lui;
             LuipConfig.$inject = ["$uibModalProvider"];
             return LuipConfig;
         }());
-        var Config = /** @class */ (function () {
+        var Config = (function () {
             function Config(conf, $log) {
                 _.extend(this, conf);
-                // find the parent element where we'll append all modals
                 if (!this.parentElt && !!this.parentTagIdClass) {
                     var parentTagIdClass = this.parentTagIdClass || "body";
                     var byTag = document.getElementsByTagName(parentTagIdClass);
@@ -105,7 +101,6 @@ var lui;
                         $log.warn("luisConfig - could not find a suitable element for tag/id/class: " + parentTagIdClass);
                     }
                 }
-                // default values
                 this.prefix = this.prefix || "lui";
                 this.startTop = this.startTop || 40;
                 this.okLabel = this.okLabel || "Ok";
@@ -122,14 +117,14 @@ var lui;
     var datepicker;
     (function (datepicker) {
         "use strict";
-        var CalendarDate = /** @class */ (function () {
+        var CalendarDate = (function () {
             function CalendarDate(date) {
                 this.date = moment(date);
             }
             return CalendarDate;
         }());
         datepicker.CalendarDate = CalendarDate;
-        var Calendar = /** @class */ (function () {
+        var Calendar = (function () {
             function Calendar(date) {
                 this.date = moment(date);
                 this.weeks = [];
@@ -140,13 +135,13 @@ var lui;
             return Calendar;
         }());
         datepicker.Calendar = Calendar;
-        var CalendarWeek = /** @class */ (function () {
+        var CalendarWeek = (function () {
             function CalendarWeek() {
             }
             return CalendarWeek;
         }());
         datepicker.CalendarWeek = CalendarWeek;
-        var CalendarDay = /** @class */ (function (_super) {
+        var CalendarDay = (function (_super) {
             __extends(CalendarDay, _super);
             function CalendarDay(date) {
                 var _this = _super.call(this, date) || this;
@@ -156,7 +151,7 @@ var lui;
             return CalendarDay;
         }(CalendarDate));
         datepicker.CalendarDay = CalendarDay;
-        var Shortcut = /** @class */ (function () {
+        var Shortcut = (function () {
             function Shortcut() {
             }
             return Shortcut;
@@ -175,7 +170,7 @@ var lui;
     var datepicker;
     (function (datepicker) {
         "use strict";
-        var CalendarController = /** @class */ (function () {
+        var CalendarController = (function () {
             function CalendarController($scope, $log) {
                 this.minMode = datepicker.CalendarMode.Days;
                 this.$scope = $scope;
@@ -479,7 +474,7 @@ var lui;
     var datepicker;
     (function (datepicker) {
         "use strict";
-        var LuidDatePicker = /** @class */ (function () {
+        var LuidDatePicker = (function () {
             function LuidDatePicker() {
                 this.restrict = "E";
                 this.templateUrl = "lui/templates/date-picker/datepicker-inline.html";
@@ -510,7 +505,7 @@ var lui;
             LuidDatePicker.IID = "luidDatePicker";
             return LuidDatePicker;
         }());
-        var LuidDatePickerPopup = /** @class */ (function () {
+        var LuidDatePickerPopup = (function () {
             function LuidDatePickerPopup() {
                 this.restrict = "E";
                 this.templateUrl = "lui/templates/date-picker/datepicker-popup.html";
@@ -548,7 +543,7 @@ var lui;
             LuidDatePickerPopup.IID = "luidDatePickerPopup";
             return LuidDatePickerPopup;
         }());
-        var LuidDatePickerController = /** @class */ (function (_super) {
+        var LuidDatePickerController = (function (_super) {
             __extends(LuidDatePickerController, _super);
             function LuidDatePickerController($scope, $log, $timeout) {
                 var _this = _super.call(this, $scope, $log) || this;
@@ -564,7 +559,6 @@ var lui;
                     13: function ($event) { _this.closePopover(); _this.$scope.$apply(); _this.element.find("input")[0].blur(); }
                 };
                 $scope.$watch("min", function () {
-                    // revalidate
                     _this.min = _this.formatter.parseValue($scope.min);
                     _this.validate();
                     _this.selected = _this.getViewValue();
@@ -612,7 +606,6 @@ var lui;
                 };
                 return _this;
             }
-            // set stuff - is called in the linq function
             LuidDatePickerController.prototype.setNgModelCtrl = function (ngModelCtrl) {
                 var _this = this;
                 this.ngModelCtrl = ngModelCtrl;
@@ -669,7 +662,6 @@ var lui;
             LuidDatePickerController.prototype.setElement = function (element) {
                 this.element = element;
             };
-            // ng-model logic
             LuidDatePickerController.prototype.setViewValue = function (value) {
                 this.ngModelCtrl.$setViewValue(this.formatter.formatValue(value));
                 this.ngModelCtrl.$setTouched();
@@ -691,7 +683,6 @@ var lui;
                 this.assignClasses();
                 this.$scope.displayStr = this.getDisplayStr(date);
             };
-            // popover logic
             LuidDatePickerController.prototype.togglePopover = function ($event) {
                 if (this.$scope.popover.isOpen) {
                     this.closePopover();
@@ -737,11 +728,10 @@ var lui;
     var datepicker;
     (function (datepicker) {
         "use strict";
-        // to auto focus the first date input
         angular.module("lui").directive("autoFocus", function () {
             return { restrict: "A", link: function ($scope, element) { element[0].focus(); } };
         });
-        var LuidDaterangePicker = /** @class */ (function () {
+        var LuidDaterangePicker = (function () {
             function LuidDaterangePicker() {
                 this.restrict = "E";
                 this.templateUrl = "lui/templates/date-picker/daterangepicker.html";
@@ -781,7 +771,7 @@ var lui;
             LuidDaterangePicker.IID = "luidDaterangePicker";
             return LuidDaterangePicker;
         }());
-        var LuidDaterangePickerController = /** @class */ (function (_super) {
+        var LuidDaterangePickerController = (function (_super) {
             __extends(LuidDaterangePickerController, _super);
             function LuidDaterangePickerController($scope, $filter, $log) {
                 var _this = _super.call(this, $scope, $log) || this;
@@ -817,7 +807,7 @@ var lui;
                         $scope.fromLabel = "Od";
                         $scope.toLabel = "Do";
                         break;
-                    default: // en
+                    default:
                         $scope.fromLabel = "From";
                         $scope.toLabel = "To";
                         break;
@@ -880,7 +870,6 @@ var lui;
                         $event.stopPropagation();
                     }
                     $scope.editingStart = true;
-                    // rebuild calendar if the start is not currently displayed
                     if (!!_this.$scope.period.start && moment(_this.currentDate).diff(_this.$scope.period.start) > 0) {
                         _this.currentDate = moment(_this.$scope.period.start).startOf("month");
                         _this.$scope.calendars = _this.constructCalendars();
@@ -892,7 +881,6 @@ var lui;
                         $event.stopPropagation();
                     }
                     $scope.editingStart = false;
-                    // rebuild calendar to have the end in the last displayed mnth
                     if (!!_this.$scope.period.end && moment(_this.currentDate).add(_this.calendarCnt, "months").diff(_this.$scope.period.end) <= 0) {
                         _this.currentDate = moment(_this.$scope.period.end).add(-_this.calendarCnt + 1, "months").startOf("month");
                         _this.$scope.calendars = _this.constructCalendars();
@@ -924,7 +912,6 @@ var lui;
             LuidDaterangePickerController.prototype.setElement = function (element) {
                 this.element = element;
             };
-            // set stuff - is called in the linq function
             LuidDaterangePickerController.prototype.setNgModelCtrl = function (ngModelCtrl) {
                 var _this = this;
                 this.ngModelCtrl = ngModelCtrl;
@@ -1039,7 +1026,6 @@ var lui;
                     }
                 }
             };
-            // ng-model logic
             LuidDaterangePickerController.prototype.setViewValue = function (value) {
                 var period = _.clone(this.ngModelCtrl.$viewValue);
                 if (!value && !period) {
@@ -1078,7 +1064,6 @@ var lui;
                 }
                 return period;
             };
-            // popover logic
             LuidDaterangePickerController.prototype.togglePopover = function ($event) {
                 if (this.$scope.popover.isOpen) {
                     this.closePopover();
@@ -1134,18 +1119,18 @@ var lui;
             return function (departments, clue) {
                 var loweredClue = clue.toLowerCase();
                 var matching = _.filter(departments, function (department) {
-                    return department.name.toLowerCase().indexOf(loweredClue) === 0; // Department starts with the clue
+                    return department.name.toLowerCase().indexOf(loweredClue) === 0;
                 });
                 var containing = _.chain(departments)
                     .difference(matching)
                     .filter(function (department) {
-                    return department.name.toLowerCase().indexOf(loweredClue) > -1; // Has the clue in the department name
+                    return department.name.toLowerCase().indexOf(loweredClue) > -1;
                 })
                     .value();
                 var childDepartments = _.filter(departments, function (department) {
                     return department.name.toLowerCase().indexOf(loweredClue) === -1
                         && !!department.ancestorsLabel
-                        && department.ancestorsLabel.toLowerCase().indexOf(loweredClue) > -1; // Has the clue in one of its ancestor
+                        && department.ancestorsLabel.toLowerCase().indexOf(loweredClue) > -1;
                 });
                 return _.union(matching, containing, childDepartments);
             };
@@ -1167,7 +1152,7 @@ var lui;
     (function (departmentpicker) {
         "use strict";
         departmentpicker.MAGIC_PAGING = 15;
-        var LuidDepartmentPickerController = /** @class */ (function () {
+        var LuidDepartmentPickerController = (function () {
             function LuidDepartmentPickerController($scope, $filter, departmentPickerService) {
                 this.$scope = $scope;
                 this.$filter = $filter;
@@ -1200,8 +1185,8 @@ var lui;
                     return new Array(department.level);
                 };
                 this.$scope.search = function (clue) {
-                    _this.$scope.departmentsToDisplay = []; // Reset list of departments to display
-                    _this.$scope.$apply(); // HACK to scroll to the top of the list
+                    _this.$scope.departmentsToDisplay = [];
+                    _this.$scope.$apply();
                     _this.filterDepartments(clue);
                 };
             };
@@ -1235,7 +1220,7 @@ var lui;
     var departmentpicker;
     (function (departmentpicker) {
         "use strict";
-        var LuidDepartmentPicker = /** @class */ (function () {
+        var LuidDepartmentPicker = (function () {
             function LuidDepartmentPicker() {
                 this.restrict = "E";
                 this.templateUrl = "lui/templates/department-picker/department-picker.html";
@@ -1277,7 +1262,7 @@ var lui;
     var departmentpicker;
     (function (departmentpicker) {
         "use strict";
-        var DepartmentPickerService = /** @class */ (function () {
+        var DepartmentPickerService = (function () {
             function DepartmentPickerService($http) {
                 this.$http = $http;
             }
@@ -1338,7 +1323,7 @@ var lui;
 var lui;
 (function (lui) {
     "use strict";
-    var Period = /** @class */ (function () {
+    var Period = (function () {
         function Period(unformatted, formatter) {
             var start = unformatted.start || unformatted.startsOn || unformatted.startsAt;
             var end = unformatted.end || unformatted.endsOn || unformatted.endsAt;
@@ -1354,7 +1339,6 @@ var Lui;
     var Filters;
     (function (Filters) {
         "use strict";
-        // copy pasted form the internet
         var diacriticsMap = [
             { "base": "A", "letters": /[\u0041\u24B6\uFF21\u00C0\u00C1\u00C2\u1EA6\u1EA4\u1EAA\u1EA8\u00C3\u0100\u0102\u1EB0\u1EAE\u1EB4\u1EB2\u0226\u01E0\u00C4\u01DE\u1EA2\u00C5\u01FA\u01CD\u0200\u0202\u1EA0\u1EAC\u1EB6\u1E00\u0104\u023A\u2C6F]/g },
             { "base": "AA", "letters": /[\uA732]/g },
@@ -1540,7 +1524,7 @@ var lui;
     (function (apiselect) {
         "use strict";
         var MAGIC_PAGING = 25;
-        var ApiSelect = /** @class */ (function () {
+        var ApiSelect = (function () {
             function ApiSelect() {
                 this.restrict = "AE";
                 this.templateUrl = "lui/templates/formly/inputs/api-select.html";
@@ -1572,7 +1556,7 @@ var lui;
             ApiSelect.IID = "luidApiSelect";
             return ApiSelect;
         }());
-        var ApiSelectMultiple = /** @class */ (function () {
+        var ApiSelectMultiple = (function () {
             function ApiSelectMultiple() {
                 this.restrict = "AE";
                 this.templateUrl = "lui/templates/formly/inputs/api-select-multiple.html";
@@ -1603,7 +1587,7 @@ var lui;
             ApiSelectMultiple.IID = "luidApiSelectMultiple";
             return ApiSelectMultiple;
         }());
-        var ApiSelectController = /** @class */ (function () {
+        var ApiSelectController = (function () {
             function ApiSelectController($scope, $timeout, service) {
                 var _this = this;
                 this.offset = 0;
@@ -1673,7 +1657,7 @@ var lui;
     var apiselect;
     (function (apiselect) {
         "use strict";
-        var StandardApiService = /** @class */ (function () {
+        var StandardApiService = (function () {
             function StandardApiService($http) {
                 this.$http = $http;
             }
@@ -1706,7 +1690,7 @@ var lui;
     var iban;
     (function (iban_1) {
         "use strict";
-        var LuidIbanController = /** @class */ (function () {
+        var LuidIbanController = (function () {
             function LuidIbanController($scope, iban) {
                 this.$scope = $scope;
                 this.ibanChecker = iban;
@@ -1810,7 +1794,7 @@ var lui;
     var iban;
     (function (iban) {
         "use strict";
-        var LuidIban = /** @class */ (function () {
+        var LuidIban = (function () {
             function LuidIban() {
                 this.restrict = "AE";
                 this.templateUrl = "lui/templates/iban/iban.view.html";
@@ -1856,7 +1840,7 @@ var lui;
     var iban;
     (function (iban) {
         "use strict";
-        var LuidSelectNext = /** @class */ (function () {
+        var LuidSelectNext = (function () {
             function LuidSelectNext() {
                 this.restrict = "A";
             }
@@ -1896,7 +1880,7 @@ var lui;
             "image/png": { extension: "png" },
         };
         var defaultImageFormat = "image/png";
-        var LuidImageCropper = /** @class */ (function () {
+        var LuidImageCropper = (function () {
             function LuidImageCropper() {
                 this.controller = LuidImageCropperController.IID;
                 this.restrict = "AE";
@@ -1910,7 +1894,6 @@ var lui;
                     var handleFileSelect = function (evt) {
                         var file = evt.currentTarget.files[0];
                         var reader = new FileReader();
-                        // see https://github.com/Microsoft/TypeScript/issues/4163
                         reader.onload = function (event) {
                             scope.$apply(function ($scope) {
                                 scope.image = event.target.result;
@@ -1922,7 +1905,6 @@ var lui;
                                 else {
                                     scope.onCropped(scope.image, scope.fileName);
                                 }
-                                // Clear the value of the file input, otherwise it will not trigger ngChange when uploading a file with the same name
                                 if (element[0] != null) {
                                     element[0].value = "";
                                 }
@@ -1932,7 +1914,6 @@ var lui;
                     };
                     angular.element(element[0]).on("change", handleFileSelect);
                 };
-                // Constructor code here
             }
             LuidImageCropper.Factory = function () {
                 var directive = function () { return new LuidImageCropper(); };
@@ -1945,7 +1926,7 @@ var lui;
             return LuidImageCropper;
         }());
         imagepicker.LuidImageCropper = LuidImageCropper;
-        var LuidImageCropperController = /** @class */ (function () {
+        var LuidImageCropperController = (function () {
             function LuidImageCropperController($scope, moment, $uibModal, luisConfig) {
                 $scope.image = "";
                 $scope.cropped = "";
@@ -1989,7 +1970,7 @@ var lui;
             LuidImageCropperController.$inject = ["$scope", "moment", "$uibModal", "luisConfig"];
             return LuidImageCropperController;
         }());
-        var LuidImageCropperModalController = /** @class */ (function () {
+        var LuidImageCropperModalController = (function () {
             function LuidImageCropperModalController($scope, $uibModalInstance, moment, image, imageFormat, fileName, croppingRatio, cancelLabel) {
                 var doClose = false;
                 $scope.image = image;
@@ -2029,7 +2010,7 @@ var lui;
     var imagepicker;
     (function (imagepicker) {
         "use strict";
-        var LuidImagePicker = /** @class */ (function () {
+        var LuidImagePicker = (function () {
             function LuidImagePicker() {
                 this.restrict = "E";
                 this.templateUrl = "lui/templates/image-picker/image-picker.html";
@@ -2061,7 +2042,7 @@ var lui;
             LuidImagePicker.IID = "luidImagePicker";
             return LuidImagePicker;
         }());
-        var LuidImagePickerController = /** @class */ (function () {
+        var LuidImagePickerController = (function () {
             function LuidImagePickerController($scope, uploaderService, $timeout) {
                 var _this = this;
                 this.$scope = $scope;
@@ -2070,7 +2051,6 @@ var lui;
                     _this.ngModelCtrl.$setTouched();
                 };
                 $scope.uploadNewImage = function ($event) {
-                    // Necessary to wait for a new cycle and avoid $apply issues
                     $timeout(function () {
                         _this.inputElement.click();
                         _this.closePopover();
@@ -2099,7 +2079,6 @@ var lui;
                     _this.closePopover();
                 };
             }
-            // set stuff - is called in the linq function
             LuidImagePickerController.prototype.setNgModelCtrl = function (ngModelCtrl) {
                 var _this = this;
                 this.ngModelCtrl = ngModelCtrl;
@@ -2243,7 +2222,7 @@ var lui;
     var notify;
     (function (notify_1) {
         "use strict";
-        var Log = /** @class */ (function () {
+        var Log = (function () {
             function Log(message, details) {
                 this.message = message;
                 this.details = details;
@@ -2256,7 +2235,7 @@ var lui;
         var loadingTemplate = "lui/templates/notify-service/loading.html";
         var alertTemplate = "lui/templates/notify-service/alert.html";
         var confirmTemplate = "lui/templates/notify-service/confirm.html";
-        var ANotify = /** @class */ (function () {
+        var ANotify = (function () {
             function ANotify(duration, templateUrl, message) {
                 this.duration = duration;
                 this.templateUrl = templateUrl;
@@ -2264,28 +2243,28 @@ var lui;
             }
             return ANotify;
         }());
-        var ErrorNotify = /** @class */ (function (_super) {
+        var ErrorNotify = (function (_super) {
             __extends(ErrorNotify, _super);
             function ErrorNotify(message) {
                 return _super.call(this, 20000, errorTemplate, message) || this;
             }
             return ErrorNotify;
         }(ANotify));
-        var WarningNotify = /** @class */ (function (_super) {
+        var WarningNotify = (function (_super) {
             __extends(WarningNotify, _super);
             function WarningNotify(message) {
                 return _super.call(this, 10000, warningTemplate, message) || this;
             }
             return WarningNotify;
         }(ANotify));
-        var SuccessNotify = /** @class */ (function (_super) {
+        var SuccessNotify = (function (_super) {
             __extends(SuccessNotify, _super);
             function SuccessNotify(message) {
                 return _super.call(this, 5000, successTemplate, message) || this;
             }
             return SuccessNotify;
         }(ANotify));
-        var LoadingNotify = /** @class */ (function (_super) {
+        var LoadingNotify = (function (_super) {
             __extends(LoadingNotify, _super);
             function LoadingNotify(scope, message) {
                 var _this = _super.call(this, 86400000, loadingTemplate, message) || this;
@@ -2294,7 +2273,7 @@ var lui;
             }
             return LoadingNotify;
         }(ANotify));
-        var NotifyService = /** @class */ (function () {
+        var NotifyService = (function () {
             function NotifyService(notify, $q, $log, $rootScope, $timeout, $uibModal, luisConfig) {
                 this.cgNotify = notify;
                 this.$q = $q;
@@ -2388,7 +2367,7 @@ var lui;
             return NotifyService;
         }());
         notify_1.NotifyService = NotifyService;
-        var NotifyModalController = /** @class */ (function () {
+        var NotifyModalController = (function () {
             function NotifyModalController($scope, $uibModalInstance, message, okLabel, cancelLabel, preventDismiss) {
                 var _this = this;
                 $scope.message = message;
@@ -2422,44 +2401,32 @@ var lui;
 (function (lui) {
     var progressbar;
     (function (progressbar) {
-        //==========================================
-        // ---- inspired by https://github.com/chieffancypants/angular-loading-bar/blob/master/src/loading-bar.js
-        // ==========================================
         "use strict";
-        var LuiHttpInterceptor = /** @class */ (function () {
+        var LuiHttpInterceptor = (function () {
             function LuiHttpInterceptor($q, $cacheFactory, $timeout, progressBarService) {
                 var _this = this;
                 this.totalRequests = 0;
                 this.completedRequests = 0;
-                // Intercept the successful request.
                 this.request = function (config) {
                     if (!_this.isCached(config)) {
                         _this.startRequest(config.method);
                     }
                     return config;
                 };
-                // Intercept the failed request.
                 this.requestError = function (rejection) {
                     _this.startRequest("GET");
                     return _this.$q.reject(rejection);
                 };
-                // Intercept the successful response.
                 this.response = function (response) {
                     if (!!response && !_this.isCached(response.config)) {
                         _this.endRequest(_this.extractMethod(response));
                     }
                     return response;
                 };
-                // Intercept the failed response.
                 this.responseError = function (rejection) {
                     _this.endRequest("GET");
                     return (_this.$q.reject(rejection));
                 };
-                /**
-                 * Determine if the response has already been cached
-                 * @param  {Object}  config the config option from the request
-                 * @return {Boolean} returns true if cached, otherwise false
-                 */
                 this.isCached = function (config) {
                     var cache;
                     var defaultCache = _this.$cacheFactory.get("$http");
@@ -2542,10 +2509,7 @@ var lui;
     var progressbar;
     (function (progressbar) {
         "use strict";
-        //==========================================
-        // ---- inspired by https://github.com/VictorBjelkholm/ngProgress/blob/master/src/provider.js
-        // ==========================================
-        var ProgressBarService = /** @class */ (function () {
+        var ProgressBarService = (function () {
             function ProgressBarService($document, $window, $timeout, $interval, $log, luisConfig) {
                 this.latencyThreshold = 200;
                 this.httpResquestListening = false;
@@ -2679,9 +2643,8 @@ var lui;
     var tablegrid;
     (function (tablegrid) {
         "use strict";
-        var LuidTableGridController = /** @class */ (function () {
+        var LuidTableGridController = (function () {
             function LuidTableGridController($filter, $scope, $translate, $timeout) {
-                // private members
                 var maxDepth = 0;
                 $scope.isSelectable = angular.isDefined($scope.selectable);
                 $scope.internalRowClick = function (event, row) {
@@ -2695,7 +2658,6 @@ var lui;
                         $scope.onRowClick({ row: row });
                     }
                 };
-                // private methods
                 var browse = function (result) {
                     if (!result.tree.children.length) {
                         result.subChildren++;
@@ -2781,7 +2743,6 @@ var lui;
                         });
                         $scope.selected.orderBy = !!orderByHeader ? orderByHeader : null;
                     }
-                    // Init _luiTableGridRow
                     _.each($scope.datas, function (row) {
                         row._luiTableGridRow = {
                             isInFilteredDataset: true
@@ -2805,7 +2766,6 @@ var lui;
                     return "";
                 };
                 $scope.updateFilteredRows = function () {
-                    //Management of checkboxes if tablegrid is selectable
                     if ($scope.isSelectable) {
                         $scope.allChecked.value = false;
                         _.each($scope.filteredAndOrderedRows, function (row) {
@@ -2828,7 +2788,6 @@ var lui;
                                     propValue_1 = (filter.header.getFilterValue(row) + "").toLowerCase();
                                 }
                                 var containsProp = _.some(filter.currentValues, function (value) {
-                                    //For select filter types, if test value doesn't contain "|" character, we have to test exact value
                                     if (filter.header.filterType === tablegrid.FilterType.SELECT || filter.header.filterType === tablegrid.FilterType.MULTISELECT) {
                                         return propValue_1.indexOf("|") !== -1 ? propValue_1.split("|").indexOf(value.toLowerCase()) !== -1 : propValue_1 === value.toLowerCase();
                                     }
@@ -2917,7 +2876,7 @@ var lui;
     var tablegrid;
     (function (tablegrid_1) {
         "use strict";
-        var LuidTableGridHeightType = /** @class */ (function () {
+        var LuidTableGridHeightType = (function () {
             function LuidTableGridHeightType() {
             }
             LuidTableGridHeightType.isTypeExisting = function (type) {
@@ -2928,7 +2887,7 @@ var lui;
             return LuidTableGridHeightType;
         }());
         tablegrid_1.LuidTableGridHeightType = LuidTableGridHeightType;
-        var LuidTableGrid = /** @class */ (function () {
+        var LuidTableGrid = (function () {
             function LuidTableGrid($timeout) {
                 var _this = this;
                 this.controller = "luidTableGridController";
@@ -2937,24 +2896,17 @@ var lui;
                 this.templateUrl = "lui/templates/table-grid/table-grid.html";
                 this.link = function (scope, element, attrs) {
                     _this.$timeout(function () {
-                        // ==========================================
-                        // ---- DOM Elements
-                        // ==========================================
-                        var tablegrid = angular.element(element[0].querySelector(".lui.tablegrid"))[0]; // the directive's template container node
-                        var tables = tablegrid.querySelectorAll("table"); // Both tables
-                        var headers = tablegrid.querySelectorAll("thead"); // Both tables headers
-                        var bodies = tablegrid.querySelectorAll("tbody"); // Both table bodies
+                        var tablegrid = angular.element(element[0].querySelector(".lui.tablegrid"))[0];
+                        var tables = tablegrid.querySelectorAll("table");
+                        var headers = tablegrid.querySelectorAll("thead");
+                        var bodies = tablegrid.querySelectorAll("tbody");
                         var lockedColumns = tablegrid.querySelector(".locked.columns");
                         var lockedColumnsVS = (!!lockedColumns) ? lockedColumns.querySelector(".holder .virtualscroll") : undefined;
                         var lockedColumnsSynced = lockedColumns ? lockedColumns.querySelector(".holder") : undefined;
-                        var scrollableArea = tablegrid.querySelector(".scrollable.columns"); // scrollable area
+                        var scrollableArea = tablegrid.querySelector(".scrollable.columns");
                         var scrollableAreaVS = scrollableArea.querySelector(".virtualscroll");
-                        var MINROWSCOUNTFORVS = 200; //MAGIC NUMBER
+                        var MINROWSCOUNTFORVS = 200;
                         attrs.selectable = angular.isDefined(attrs.selectable);
-                        // ==========================================
-                        // ---- Helpers (methods)
-                        // ==========================================
-                        // http://stackoverflow.com/questions/34426134/how-to-get-the-width-of-the-browsers-scrollbars-and-add-it-to-the-width-of-the-w
                         var getScrollbarThickness = function () {
                             var inner = document.createElement("p");
                             inner.style.width = "100%";
@@ -2978,18 +2930,15 @@ var lui;
                             document.body.removeChild(outer);
                             return (w1 - w2);
                         };
-                        // ==========================================
-                        // ---- Other private variables
-                        // ==========================================
                         var scrollbarThickness = getScrollbarThickness();
                         var height = attrs.height ? parseFloat(attrs.height) : LuidTableGrid.defaultHeight;
                         var headerHeightType = LuidTableGridHeightType.isTypeExisting(attrs.heightType) ? attrs.heightType : LuidTableGridHeightType.BODY;
-                        var ROWHEIGHTMIN = 32; // # MAGIC NUMBER
+                        var ROWHEIGHTMIN = 32;
                         var rowsPerPage = Math.round(height / ROWHEIGHTMIN);
                         var numberOfRows = rowsPerPage * 3;
                         var resizeTimer;
-                        var lastScrollTop = 0; //last scroll position, to determine the scroll direction
-                        scope.visibleRows = []; //current elements in DOM
+                        var lastScrollTop = 0;
+                        scope.visibleRows = [];
                         var currentMarginTop = 0;
                         var headerHeight = Math.max(headers[0].offsetHeight, (!!headers[1] ? headers[1].offsetHeight : 0));
                         var getLockedColumnsWidth = function () {
@@ -2997,12 +2946,11 @@ var lui;
                                 return 0;
                             }
                             var w = 0;
-                            // @TODO: Should use the lockedCols variables rather than searching for them each time
                             for (var _i = 0, _a = headers[1].querySelectorAll("tr:first-child th.locked"); _i < _a.length; _i++) {
                                 var col = _a[_i];
                                 w += col.offsetWidth;
                             }
-                            return w + 1; // Adds 1 pixel for border
+                            return w + 1;
                         };
                         var updateHeight = function () {
                             headerHeight = Math.max(headers[0].offsetHeight, (!!headers[1] ? headers[1].offsetHeight : 0));
@@ -3018,7 +2966,6 @@ var lui;
                         var updateWidth = function () {
                             var tablegridWidth = 0;
                             tablegridWidth = (scrollableArea.clientHeight < Math.max(canvasHeight, scrollableAreaVS.clientHeight)) ? tablegrid.clientWidth - scrollbarThickness : tablegrid.clientWidth;
-                            // Vertical scrollbar
                             for (var _i = 0, headers_1 = headers; _i < headers_1.length; _i++) {
                                 var header = headers_1[_i];
                                 header.style.minWidth = tablegridWidth + "px";
@@ -3029,17 +2976,12 @@ var lui;
                             }
                             var lockedColumnsWidth = getLockedColumnsWidth();
                             if (lockedColumnsWidth) {
-                                //it's necessary to do this height compute in width method because of the dependance between twice.
                                 lockedColumnsSynced.style.maxHeight = (bodies[0].clientWidth > tablegridWidth) ? +height + headerHeight - scrollbarThickness + "px" : +height + headerHeight + "px";
                                 lockedColumns.style.width = lockedColumnsWidth + "px";
                                 scrollableArea.style.marginLeft = lockedColumnsWidth + "px";
                                 scrollableAreaVS.style.marginLeft = -lockedColumnsWidth + "px";
                             }
                         };
-                        // ==========================================
-                        // ---- Resize methods
-                        // ==========================================
-                        // Private
                         var resize = function () {
                             updateHeight();
                             updateWidth();
@@ -3059,12 +3001,7 @@ var lui;
                                 }
                             }
                         };
-                        // ==========================================
-                        // ---- Virtual scroll
-                        // ---- from http://twofuckingdevelopers.com/2014/11/angularjs-virtual-list-directive-tutorial/
-                        // ==========================================
                         var updateVisibleRows = function () {
-                            // Do not use virtual scroll if number of rows are less than
                             if (scope.filteredAndOrderedRows.length <= MINROWSCOUNTFORVS) {
                                 scope.visibleRows = scope.filteredAndOrderedRows;
                                 setCanvasHeight(0);
@@ -3105,10 +3042,6 @@ var lui;
                                 resize();
                             }, 0);
                         };
-                        // ==========================================
-                        // ---- Watchers
-                        // ==========================================
-                        // Watches collection changes
                         scope.$watchCollection("datas", function () {
                             if (!!scope.datas) {
                                 scope.filteredAndOrderedRows = scope.datas;
@@ -3116,7 +3049,6 @@ var lui;
                                 if (scope.selected.orderBy !== null) {
                                     scope.orderBySelectedHeader();
                                 }
-                                // Reset isInFilteredDataset
                                 _.each(scope.datas, function (row) {
                                     row._luiTableGridRow = {
                                         isInFilteredDataset: true
@@ -3125,12 +3057,10 @@ var lui;
                                 scope.updateViewAfterFiltering();
                             }
                         });
-                        // Watches for window resizes
                         window.addEventListener("resize", function () {
                             _this.$timeout.cancel(resizeTimer);
                             resizeTimer = _this.$timeout(function () { resize(); }, 100);
                         });
-                        // Watches for scrolling on the scrollable area of the tablegrid
                         scrollableArea.addEventListener("scroll", function (event) {
                             if (scope.existFixedRow || attrs.selectable) {
                                 lockedColumnsSynced.scrollTop = scrollableArea.scrollTop;
@@ -3213,21 +3143,10 @@ var lui;
     var translate;
     (function (translate) {
         "use strict";
-        /**
-         * Single source of truth for the languages supported by the lui translation directives
-         * (luid-translations-list and luid-translations), with their associated culture codes.
-         * The keys order defines the display order of the languages.
-         */
         translate.LANGUAGES_TO_CODE = { en: 1033, fr: 1036, de: 1031, es: 1034, it: 1040, nl: 1043, pt: 2070 };
-        /** All the supported languages labels, derived from LANGUAGES_TO_CODE */
         translate.AVAILABLE_LANGUAGES = Object.keys(translate.LANGUAGES_TO_CODE);
-        /** Used to convert culture codes to their associated labels, derived from LANGUAGES_TO_CODE */
         translate.CODES_TO_LANGUAGES = {};
         translate.AVAILABLE_LANGUAGES.forEach(function (language) { translate.CODES_TO_LANGUAGES[translate.LANGUAGES_TO_CODE[language]] = language; });
-        /**
-         * Registers an extra language at runtime, e.g. once the consuming app
-         * has checked a feature flag (cf "enable-polish-culture").
-         */
         function addLanguage(language, code) {
             if (translate.LANGUAGES_TO_CODE[language] !== undefined) {
                 return;
@@ -3237,7 +3156,6 @@ var lui;
             translate.CODES_TO_LANGUAGES[code] = language;
         }
         translate.addLanguage = addLanguage;
-        /** Unregisters a language added with addLanguage. */
         function removeLanguage(language) {
             var code = translate.LANGUAGES_TO_CODE[language];
             if (code === undefined) {
@@ -3251,7 +3169,7 @@ var lui;
             }
         }
         translate.removeLanguage = removeLanguage;
-        var CulturedList = /** @class */ (function () {
+        var CulturedList = (function () {
             function CulturedList(culture) {
                 this.culture = culture;
                 this.originalId = undefined;
@@ -3267,7 +3185,7 @@ var lui;
     var translate;
     (function (translate) {
         "use strict";
-        var LuidTranslationsListController = /** @class */ (function () {
+        var LuidTranslationsListController = (function () {
             function LuidTranslationsListController($scope, $translate, $timeout) {
                 var _this = this;
                 this.$scope = $scope;
@@ -3318,7 +3236,6 @@ var lui;
                     });
                 };
                 $scope.onPaste = function (event, index) {
-                    // Don't do anything if the directive is disabled
                     if ($scope.isDisabled) {
                         return;
                     }
@@ -3350,11 +3267,9 @@ var lui;
                 };
                 $scope.addValueOnEnter = {
                     "13": function ($event) {
-                        // The index is stored in the target's id (not very pretty ikr)
                         var index = Number($event.target.id.split("_")[2]);
                         if (index === $scope.values[$scope.selectedCulture].values.length - 1) {
                             if (!$scope.isAddValueDisabled()) {
-                                // Add a value
                                 index++;
                                 $scope.addValue();
                                 $scope.$apply();
@@ -3442,15 +3357,15 @@ var lui;
     var translate;
     (function (translate) {
         "use strict";
-        var LuidTranslationsList = /** @class */ (function () {
+        var LuidTranslationsList = (function () {
             function LuidTranslationsList() {
                 this.restrict = "E";
                 this.templateUrl = "lui/templates/translations-list/translations-list.html";
                 this.require = ["ngModel", LuidTranslationsList.IID];
                 this.scope = {
-                    mode: "@", // Allowed values: "lucca",
-                    isDisabled: "=ngDisabled", // enable editing
-                    deletionCallback: "&?", // passing a method so that it will return delelation confirmation
+                    mode: "@",
+                    isDisabled: "=ngDisabled",
+                    deletionCallback: "&?",
                 };
                 this.controller = translate.LuidTranslationsListController.IID;
             }
@@ -3469,7 +3384,6 @@ var lui;
                 }
                 return result;
             };
-            /** Converts a dictionary of cultured list into an array of ILuccaTranslation objects */
             LuidTranslationsList.toLuccaModel = function (viewModel) {
                 var result = new Array();
                 var numberOfTranslations = -1;
@@ -3477,10 +3391,8 @@ var lui;
                     if (viewModel[language].values.length > numberOfTranslations) {
                         numberOfTranslations = viewModel[language].values.length;
                     }
-                    // Only parse the languages which contain non empty values
                     return _.some(viewModel[language].values, function (label) { return label.value !== ""; });
                 });
-                // If everything is empty return undefined instead (usefull to support ng-required)
                 if (filledLanguages.length === 0) {
                     return undefined;
                 }
@@ -3507,7 +3419,6 @@ var lui;
                 result = _.reject(result, function (translation) { return translation.culturedLabels.length === 0; });
                 return result;
             };
-            /** Parses the value given to the directive via ng-model and convert it into an object comprehensible by the controller */
             LuidTranslationsList.parse = function (value, mode) {
                 var result;
                 switch (mode) {
@@ -3520,7 +3431,6 @@ var lui;
                 }
                 return result;
             };
-            /** Parses a model which uses the Lucca proprietary format */
             LuidTranslationsList.parseLucca = function (value) {
                 var result = LuidTranslationsList.getEmptyCulturedLists();
                 if (value === undefined || value === null || !value.length) {
@@ -3538,7 +3448,6 @@ var lui;
                             originalLuccaTranslationId: label.translationId
                         });
                     });
-                    // blanks ?
                     if (translation.culturedLabels.length > 0) {
                         var count_1 = result[translate.CODES_TO_LANGUAGES[translation.culturedLabels[0].cultureCode]].values.length;
                         _.each(translate.AVAILABLE_LANGUAGES, function (language) {
@@ -3550,7 +3459,6 @@ var lui;
                 });
                 return result;
             };
-            /** Creates a new empty dictionary of CulturedList objects */
             LuidTranslationsList.getEmptyCulturedLists = function () {
                 var result = {};
                 _.each(translate.AVAILABLE_LANGUAGES, function (culture) { result[culture] = new translate.CulturedList(culture); });
@@ -3562,7 +3470,6 @@ var lui;
                 if (!mode) {
                     mode = "lucca";
                 }
-                // Unique identifier
                 scope.uniqueId = (Math.floor(Math.random() * 9000) + 1).toString();
                 scope.onInputValueChanged = function () {
                     ngModelCtrl.$setViewValue(LuidTranslationsList.toModel(scope.values, mode));
@@ -3593,7 +3500,7 @@ var lui;
     var userpicker;
     (function (userpicker) {
         "use strict";
-        var OpenOn = /** @class */ (function () {
+        var OpenOn = (function () {
             function OpenOn($timeout) {
                 this.restrict = "A";
                 this.require = ["uiSelect"];
@@ -3636,28 +3543,14 @@ var lui;
     var userpicker;
     (function (userpicker) {
         "use strict";
-        /**
-         * List containing the default properties used to differentiate homonyms users when
-         * the user of the user-picker doesn't specify the 'homonymsProperties' attribute.
-         */
         var DEFAULT_HOMONYMS_PROPERTIES = [
             { translationKey: "LUIDUSERPICKER_DEPARTMENT", name: "department.name", icon: "location" },
             { translationKey: "LUIDUSERPICKER_LEGALENTITY", name: "legalEntity.name", icon: "tree list" },
-            // <ISimpleProperty>{ translationKey: "LUIDUSERPICKER_EMPLOYEENUMBER", name: "employeeNumber", icon: "user" },
             { translationKey: "LUIDUSERPICKER_MAIL", name: "mail", icon: "email" },
         ];
-        /**
-         * Number of user fetched each time the API is called.
-         *
-         * **Warning**: if the value is to low, the scrollbar will not show up
-         * in the user picker, and the user will not be able to load more users.
-         */
         userpicker.MAGIC_PAGING = 15;
         userpicker.MAX_SEARCH_LIMIT = 10000;
-        /**
-         * Controller of the luid-user-picker directive as well as the luid-user-picker-multiple directive.
-         */
-        var LuidUserPickerController = /** @class */ (function () {
+        var LuidUserPickerController = (function () {
             function LuidUserPickerController($scope, $q, userPickerService) {
                 var _this = this;
                 this.$scope = $scope;
@@ -3669,14 +3562,10 @@ var lui;
                 this.userPickerService.getMyId().then(function (id) {
                     _this.$scope.myId = id;
                     _this.refresh().then(function (users) {
-                        // To avoid triggering the multiple $scope.$watch before getting the first page of data
                         _this.initializeScope();
                     });
                 });
             }
-            /**
-             * Initialize the functions of the scope.
-             */
             LuidUserPickerController.prototype.initializeScope = function () {
                 var _this = this;
                 this.$scope.$watch("displayMeFirst", function (newValue, oldValue) {
@@ -3745,10 +3634,6 @@ var lui;
                     }
                 };
             };
-            /**
-             * Fetches most of the additional properties given in the attributes of the directive (custom-info, customInfoAsync, etc).
-             * Also handles homonyms.
-             */
             LuidUserPickerController.prototype.tidyUp = function (users, clue) {
                 var _this = this;
                 if (clue === void 0) { clue = ""; }
@@ -3758,9 +3643,6 @@ var lui;
                 _.each(users, function (user) {
                     user.hasLeft = !!user.dtContractEnd && moment(user.dtContractEnd).isBefore(moment().startOf("day"));
                 });
-                // if (!!this.$scope.customFilter) {
-                // 	users = _.filter(users, (user: IUserLookup) => { return this.$scope.customFilter(user); });
-                // }
                 if (!!this.$scope.customInfo) {
                     _.each(users, function (user) {
                         user.info = _this.$scope.customInfo(user);
@@ -3787,7 +3669,6 @@ var lui;
                                 user.hasHomonyms = true;
                             }
                         });
-                        // Remove the properties which don't differentiate the homonyms
                         users = _this.userPickerService.reduceAdditionalProperties(users);
                     }
                     if (!!_this.$scope.customInfoAsync) {
@@ -3812,14 +3693,11 @@ var lui;
                     _this.tidyUpAndAssign(users, clue);
                 });
             };
-            // gets the users according to clue, also adds me and all if needed
-            // handles paging and customfilter
             LuidUserPickerController.prototype.getUsers = function (clue) {
                 var _this = this;
                 if (clue === void 0) { clue = ""; }
                 var paging = userpicker.MAGIC_PAGING;
                 var offset = this.$scope.lastPagingOffset;
-                // only use paging if no customfilter
                 var fetchPaging = paging;
                 var fetchOffset = offset;
                 if (!!this.$scope.customFilter) {
@@ -3867,22 +3745,14 @@ var lui;
                     .then(function (neatUsers) {
                     var _a;
                     _this.$scope.users = _this.$scope.users || [];
-                    // No duplication
                     (_a = _this.$scope.users).push.apply(_a, _.filter(neatUsers, function (neatUser) { return !_.any(_this.$scope.users, function (user) { return user.id === neatUser.id; }); }));
                     return _this.$scope.users;
                 });
             };
-            /**
-             * Clean $scope.users and reset the last paging offset.
-             */
             LuidUserPickerController.prototype.resetUsers = function () {
                 this.$scope.users = [];
                 this.$scope.lastPagingOffset = 0;
             };
-            /**
-             * Update the filters string given to the service.
-             * @param {string} clue what the users wrote in the search input
-             */
             LuidUserPickerController.prototype.getFilter = function (clue) {
                 var s = this.$scope;
                 var filter = "formerEmployees=" + (!!s.showFormerEmployees ? s.showFormerEmployees.toString() : "false") +
@@ -3890,7 +3760,6 @@ var lui;
                     (!!clue ? "&clue=" + clue : "") +
                     "&searchByEmployeeNumber=" + (!!s.searchByEmployeeNumber ? "true" : "false") +
                     (!!s.legalEntityIds && s.legalEntityIds.length > 0 ? "&legalEntityIds=" + s.legalEntityIds.join(",") : "");
-                // (!!clue || s.disablePaging ? "&paging=0," + MAX_SEARCH_LIMIT : "&paging=" + s.lastPagingOffset + "," + MAGIC_PAGING);
                 return filter;
             };
             LuidUserPickerController.IID = "luidUserPickerController";
@@ -3899,10 +3768,6 @@ var lui;
         }());
         userpicker.LuidUserPickerController = LuidUserPickerController;
         angular.module("lui").controller(LuidUserPickerController.IID, LuidUserPickerController);
-        /**
-         * Filter to display custom info next to each user
-         * Highlight the search in the name of the user and display a label next to each user
-         */
         angular.module("lui").filter("luifHighlight", ["$filter", "$translate",
             function ($filter, $translate) {
                 return function (_input, _clue, _info, _key) {
@@ -3910,16 +3775,12 @@ var lui;
                     return (!!_info ? "<span class=\"lui label\">" + _info + "</span>" : "") + (!!_key ? "<i>" + $translate.instant(_key) + "</i> " : "") + "<span>" + highlight(_input, _clue) + "</span>";
                 };
             }]);
-        /**
-         * Translations dictionaries used by the luid-user-picker directive.
-         */
         angular.module("lui.translate").config(["$translateProvider", function ($translateProvider) {
                 $translateProvider.translations("en", {
                     "LUIDUSERPICKER_FORMEREMPLOYEE": "Left on {{dtContractEnd | luifMoment : 'LL'}}",
                     "LUIDUSERPICKER_NORESULTS": "No results",
                     "LUIDUSERPICKER_ERR_GET_USERS": "Error while loading users",
                     "LUIDUSERPICKER_OVERFLOW": "{{cnt}} displayed results of {{all}}",
-                    // "LUIDUSERPICKER_PLACEHOLDER":"Type a last name or first name...",
                     "LUIDUSERPICKER_DEPARTMENT": "Department",
                     "LUIDUSERPICKER_LEGALENTITY": "Legal entity",
                     "LUIDUSERPICKER_EMPLOYEENUMBER": "Employee number",
@@ -3932,7 +3793,6 @@ var lui;
                     "LUIDUSERPICKER_NORESULTS": "Keine Ergebnisse",
                     "LUIDUSERPICKER_ERR_GET_USERS": "Fehler",
                     "LUIDUSERPICKER_OVERFLOW": "Es werden {{cnt}} von {{all}} Ergebnissen angezeigt",
-                    // "LUIDUSERPICKER_PLACEHOLDER":"Geben Sie einen Benutzernamen...",
                     "LUIDUSERPICKER_DEPARTMENT": "Abteilung",
                     "LUIDUSERPICKER_LEGALENTITY": "Rechtsträger",
                     "LUIDUSERPICKER_EMPLOYEENUMBER": "Betriebsnummer",
@@ -3945,7 +3805,6 @@ var lui;
                     "LUIDUSERPICKER_NORESULTS": "Aucun résultat",
                     "LUIDUSERPICKER_ERR_GET_USERS": "Erreur lors de la récupération des utilisateurs",
                     "LUIDUSERPICKER_OVERFLOW": "{{cnt}} résultats affichés sur {{all}}",
-                    // "LUIDUSERPICKER_PLACEHOLDER":"Saisissez un nom, prénom...",
                     "LUIDUSERPICKER_DEPARTMENT": "Service",
                     "LUIDUSERPICKER_LEGALENTITY": "Entité légale",
                     "LUIDUSERPICKER_EMPLOYEENUMBER": "Matricule",
@@ -4021,7 +3880,7 @@ var lui;
     var userpicker;
     (function (userpicker) {
         "use strict";
-        var LuidUserPicker = /** @class */ (function () {
+        var LuidUserPicker = (function () {
             function LuidUserPicker() {
                 this.restrict = "E";
                 this.templateUrl = "lui/templates/user-picker/user-picker.html";
@@ -4031,20 +3890,20 @@ var lui;
                     onSelect: "&",
                     onRemove: "&",
                     allowClear: "=?",
-                    controlDisabled: "=", // BG: pas '@', sinon cast en string
-                    showFormerEmployees: "=", // bool, default false
-                    homonymsProperties: "=", // ISimpleProperty[], properties to handle homonymsProperties, default [department, legalEntity, mail]
-                    customFilter: "=", // (User) => bool
-                    appId: "=", // Id of the application users should have access to
-                    operations: "=", // List of operations Ids users should have access to
-                    customInfo: "=", // (User) => string
-                    customInfoAsync: "=", // (User) => ng.IPromise<string>
+                    controlDisabled: "=",
+                    showFormerEmployees: "=",
+                    homonymsProperties: "=",
+                    customFilter: "=",
+                    appId: "=",
+                    operations: "=",
+                    customInfo: "=",
+                    customInfoAsync: "=",
                     displayMeFirst: "=",
-                    displayAllUsers: "=", // boolean, default false
-                    customHttpService: "=", // $http
-                    bypassOperationsFor: "=", // List of users that should be displayed even if they don't have access to the operations
-                    searchByEmployeeNumber: "=", // bool, default false
-                    legalEntityIds: "=", // filter users from a list of legal entities
+                    displayAllUsers: "=",
+                    customHttpService: "=",
+                    bypassOperationsFor: "=",
+                    searchByEmployeeNumber: "=",
+                    legalEntityIds: "=",
                 };
                 this.controller = userpicker.LuidUserPickerController.IID;
             }
@@ -4070,7 +3929,7 @@ var lui;
     var userpicker;
     (function (userpicker) {
         "use strict";
-        var LuidUserPickerMultiple = /** @class */ (function () {
+        var LuidUserPickerMultiple = (function () {
             function LuidUserPickerMultiple() {
                 this.restrict = "E";
                 this.templateUrl = "lui/templates/user-picker/user-picker.multiple.html";
@@ -4080,18 +3939,18 @@ var lui;
                     onSelect: "&",
                     onRemove: "&",
                     allowClear: "=?",
-                    controlDisabled: "=", // BG: pas '@', sinon cast en string
-                    showFormerEmployees: "=", // bool, default false
-                    homonymsProperties: "=", // ISimpleProperty[], properties to handle homonymsProperties, default [department, legalEntity, mail]
-                    customFilter: "=", // (User) => bool
-                    appId: "=", // Id of the application users should have access to
-                    operations: "=", // List of operations Ids users should have access to
-                    customInfo: "=", // (User) => string
-                    customInfoAsync: "=", // (User) => ng.IPromise<string>
+                    controlDisabled: "=",
+                    showFormerEmployees: "=",
+                    homonymsProperties: "=",
+                    customFilter: "=",
+                    appId: "=",
+                    operations: "=",
+                    customInfo: "=",
+                    customInfoAsync: "=",
                     displayMeFirst: "=",
-                    customHttpService: "=", // $http
-                    bypassOperationsFor: "=", // List of users that should be displayed even if they don't have access to the operations
-                    legalEntityIds: "=", // filter users from a list of legal entities
+                    customHttpService: "=",
+                    bypassOperationsFor: "=",
+                    legalEntityIds: "=",
                 };
                 this.controller = userpicker.LuidUserPickerController.IID;
             }
@@ -4124,7 +3983,7 @@ var lui;
     var userpicker;
     (function (userpicker) {
         "use strict";
-        var UserPickerService = /** @class */ (function () {
+        var UserPickerService = (function () {
             function UserPickerService($http, $q, $filter) {
                 this.meApiUrl = "/api/v3/users/me";
                 this.userLookUpApiUrl = "/api/v3/users/find";
@@ -4175,11 +4034,10 @@ var lui;
                 return this.$http.get("".concat(this.userApiUrl, "?id=").concat(id.toString(), "&").concat(this.userLookupFields))
                     .then(function (response) {
                     var users = response.data.data.items;
-                    // Response can be empty if principal doesn't have the right to see this user
                     if (!users || users.length === 0) {
                         return undefined;
                     }
-                    return users[0]; // Only one user in the array
+                    return users[0];
                 });
             };
             UserPickerService.prototype.getUsersByIds = function (ids) {
@@ -4197,9 +4055,8 @@ var lui;
                     .then(function (response) {
                     var users = response.data.data.items;
                     var result = new Array();
-                    // Response can be empty if principal doesn't have the right to see this user
                     if (!!users && !!users.length) {
-                        var usersProperties_1 = users[0]; // Only one user in the array
+                        var usersProperties_1 = users[0];
                         _.each(properties, function (property) {
                             var value = _this.getProperty(usersProperties_1, property.name);
                             if (!!value) {
@@ -4234,7 +4091,6 @@ var lui;
                     _.each(groupedProperties, function (propertyGroup) {
                         var uniq = _.uniq(propertyGroup, function (property) { return property.value; });
                         if (uniq.length === 1) {
-                            // this property can be removed
                             reducableProperties.push(propertyGroup[0].name);
                         }
                     });
@@ -4278,7 +4134,7 @@ var lui;
     var formatter;
     (function (formatter) {
         "use strict";
-        var MomentFormatter = /** @class */ (function () {
+        var MomentFormatter = (function () {
             function MomentFormatter(format) {
                 this.format = format || "moment";
             }
@@ -4328,7 +4184,7 @@ var lui;
     (function (popover) {
         "use strict";
         var MAGIC_TIMEOUT_DELAY = 100;
-        var ClickoutsideTrigger = /** @class */ (function () {
+        var ClickoutsideTrigger = (function () {
             function ClickoutsideTrigger(elt, $scope, clickedOutside) {
                 var _this = this;
                 this.elt = elt;
@@ -4384,10 +4240,6 @@ var lui;
     var scroll;
     (function (scroll) {
         "use strict";
-        /**
-         * Directive used to call a custom function when the user scroll to the bottom of an element.
-         * Usage: <element luid-on-scroll-bottom="yourCallback()"></element>
-         */
         angular.module("lui").directive("luidOnScrollBottom", function () {
             return {
                 restrict: "A",
@@ -4413,7 +4265,7 @@ var lui;
     var upload;
     (function (upload) {
         "use strict";
-        var UploaderService = /** @class */ (function () {
+        var UploaderService = (function () {
             function UploaderService($http, $q, _, moment) {
                 this.mainApiUrl = "/api/v3/files";
                 this.$http = $http;
@@ -4466,18 +4318,13 @@ var lui;
                 return dfd.promise;
             };
             UploaderService.prototype.dataURItoBlob = function (dataURI) {
-                // convert base64 to raw binary data held in a string
-                // doesn't handle URLEncoded DataURIs - see SO answer #6850276 for code that does this
                 var byteString = atob(dataURI.split(",")[1]);
-                // separate out the mime component
                 var mimeString = dataURI.split(",")[0].split(":")[1].split(";")[0];
-                // write the bytes of the string to an ArrayBuffer
                 var ab = new ArrayBuffer(byteString.length);
                 var ia = new Uint8Array(ab);
                 for (var i = 0; i < byteString.length; i++) {
                     ia[i] = byteString.charCodeAt(i);
                 }
-                // write the ArrayBuffer to a blob, and you're done
                 var bb = new Blob([ab], { type: mimeString });
                 return bb;
             };
@@ -4485,12 +4332,12 @@ var lui;
             UploaderService.$inject = ["$http", "$q", "_", "moment"];
             return UploaderService;
         }());
-        var ApiResponseItem = /** @class */ (function () {
+        var ApiResponseItem = (function () {
             function ApiResponseItem() {
             }
             return ApiResponseItem;
         }());
-        var ApiError = /** @class */ (function () {
+        var ApiError = (function () {
             function ApiError() {
             }
             return ApiError;
