@@ -1,0 +1,6 @@
+{
+  "name": "opencollective",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Empty stand-in for the opencollective package, which ui-cropper declares but never loads."
+}

@@ -34,6 +34,7 @@
     "karma-chrome-launcher": "^3.2.0",
     "karma-coverage": "^2.2.1",
     "karma-jasmine": "^5.1.0",
+    "opencollective": "file:./stubs/opencollective",
     "sass": "^1.108.2",
     "typescript": "^6.0.3",
     "uglify-js": "^3.19.3"
@@ -53,6 +54,9 @@
     "normalize.css": "~8.0.0",
     "ui-select": "~0.19.3",
     "underscore": "^1.8.3"
+  },
+  "overrides": {
+    "opencollective": "$opencollective"
   },
   "author": "Lucca",
   "license": "ISC",
