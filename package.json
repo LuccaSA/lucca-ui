@@ -1,49 +1,47 @@
 {
   "name": "lucca-ui",
-  "version": "4.2.5",
+  "version": "5.0.0",
   "description": "less and js framework by lucca",
   "main": "dist/lucca-ui.js",
-  "dependencies": {
+  "devDependencies": {
     "@cgross/angular-notify": "~2.5.0",
     "@types/angular": "^1.8.9",
+    "@types/angular-mocks": "^1.7.4",
     "@types/angular-translate": "^2.19.4",
     "@types/angular-ui-bootstrap": "^1.0.7",
     "@types/iban": "0.0.35",
+    "@types/jasmine": "^4.6.6",
     "@types/jquery": "^3.5.29",
     "@types/underscore": "^1.11.15",
     "angular": "1.8.x",
     "angular-formly": "~8.4.0",
+    "angular-mocks": "1.8.x",
     "angular-sanitize": "1.8.x",
     "angular-translate": "~2.19.1",
     "angular-ui-bootstrap": "~2.5.0",
     "api-check": "~7.5.5",
-    "iban": "0.0.10",
-    "lucca-icons": "~1.1.16",
-    "moment": "~2.31.0",
-    "normalize.css": "~8.0.0",
-    "ui-cropper": "~1.0.6",
-    "ui-select": "~0.19.3",
-    "underscore": "~1.13.8"
-  },
-  "devDependencies": {
-    "@types/angular-mocks": "^1.7.4",
-    "@types/jasmine": "^4.6.6",
-    "angular-mocks": "1.8.x",
     "html-minifier-terser": "^7.2.0",
+    "iban": "0.0.10",
     "karma": "^6.4.4",
     "karma-chrome-launcher": "^3.2.0",
     "karma-coverage": "^2.2.1",
     "karma-jasmine": "^5.1.0",
+    "lucca-icons": "~1.1.16",
+    "moment": "~2.31.0",
+    "normalize.css": "~8.0.0",
     "opencollective": "file:./stubs/opencollective",
     "sass": "^1.108.2",
     "typescript": "^6.0.3",
-    "uglify-js": "^3.19.3"
+    "uglify-js": "^3.19.3",
+    "ui-cropper": "~1.0.6",
+    "ui-select": "~0.19.3",
+    "underscore": "~1.13.8"
   },
   "peerDependencies": {
     "@cgross/angular-notify": "~2.5.0",
     "angular": "^1.5.5",
     "angular-formly": "~8.4.0",
-    "angular-ui-bootstrap": "~2.5.0",
+    "angular-ui-bootstrap": "~2.1.0 || ~2.5.0",
     "angular-sanitize": "^1.5.5",
     "angular-translate": "^2.17.0",
     "api-check": "~7.5.5",
@@ -54,6 +52,50 @@
     "normalize.css": "~8.0.0",
     "ui-select": "~0.19.3",
     "underscore": "^1.8.3"
+  },
+  "peerDependenciesMeta": {
+    "@cgross/angular-notify": {
+      "optional": true
+    },
+    "angular": {
+      "optional": true
+    },
+    "angular-formly": {
+      "optional": true
+    },
+    "angular-ui-bootstrap": {
+      "optional": true
+    },
+    "angular-sanitize": {
+      "optional": true
+    },
+    "angular-translate": {
+      "optional": true
+    },
+    "api-check": {
+      "optional": true
+    },
+    "iban": {
+      "optional": true
+    },
+    "lucca-icons": {
+      "optional": true
+    },
+    "moment": {
+      "optional": true
+    },
+    "ui-cropper": {
+      "optional": true
+    },
+    "normalize.css": {
+      "optional": true
+    },
+    "ui-select": {
+      "optional": true
+    },
+    "underscore": {
+      "optional": true
+    }
   },
   "overrides": {
     "opencollective": "$opencollective"

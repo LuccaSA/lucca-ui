@@ -3,6 +3,9 @@
 
 ## in dev
 ### Breaking Changes
+- Runtime libraries (AngularJS, angular-ui-bootstrap, moment, underscore…) are now optional `peerDependencies` only: npm no longer installs them with lucca-ui. A consumer that imports one of them must declare it itself.
+- `@types/*` move to `devDependencies`: consumers bring their own typings.
+- `angular-ui-bootstrap` peer range widened to `~2.1.0 || ~2.5.0`.
 ### Changes (non-breaking)
 ### Bug fixes
 
