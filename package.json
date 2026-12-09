@@ -1,6 +1,6 @@
 {
   "name": "lucca-ui",
-  "version": "4.2.5",
+  "version": "5.0.0",
   "description": "less and js framework by lucca",
   "main": "dist/lucca-ui.js",
   "devDependencies": {
