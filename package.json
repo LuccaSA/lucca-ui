@@ -1,6 +1,6 @@
 {
   "name": "lucca-ui",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "description": "less and js framework by lucca",
   "main": "dist/lucca-ui.js",
   "devDependencies": {
@@ -21,7 +21,7 @@
     "angular-ui-bootstrap": "~2.5.0",
     "api-check": "~7.5.5",
     "html-minifier-terser": "^7.2.0",
-    "iban": "0.0.10",
+    "iban": "0.0.14",
     "karma": "^6.4.4",
     "karma-chrome-launcher": "^3.2.0",
     "karma-coverage": "^2.2.1",
@@ -45,7 +45,7 @@
     "angular-sanitize": "^1.5.5",
     "angular-translate": "^2.17.0",
     "api-check": "~7.5.5",
-    "iban": "0.0.10",
+    "iban": "~0.0.10",
     "lucca-icons": "~1.1.16",
     "moment": "^2.20.0",
     "ui-cropper": "~1.0.6",
