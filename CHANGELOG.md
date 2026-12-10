@@ -8,6 +8,7 @@
 - `angular-ui-bootstrap` peer range widened to `~2.1.0 || ~2.5.0`.
 ### Changes (non-breaking)
 ### Bug fixes
+- `iban` peer range widened from `0.0.10` to `~0.0.10`: npm refused to install lucca-ui next to iban 0.0.14, which adds the French overseas territories and other IBAN formats.
 
 ## 4.1.5 - [release](https://github.com/LuccaSA/lucca-ui/releases/tag/4.1.5)
 ### Changes (non-breaking)
