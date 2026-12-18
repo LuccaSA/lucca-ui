@@ -108,6 +108,6 @@
     "test": "npm run build && node -e \"require('node:fs').rmSync('.tests', { recursive: true, force: true })\" && tsc -p tsconfig.spec.json && karma start --single-run"
   },
   "volta": {
-    "node": "26.14.0"
+    "node": "26.15.1"
   }
 }
