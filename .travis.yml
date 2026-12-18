@@ -1,9 +1,0 @@
-language: node_js
-node_js:
-  - "26.14.0"
-
-addons:
-  chrome: stable
-
-script:
-  - npm test
